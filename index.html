@@ -279,9 +279,19 @@ details{margin-top:10px}summary{cursor:pointer;color:var(--blue);min-height:32px
 </div></nav>
 
 <script>
-const APP_VERSION='1.0.0';
+const APP_VERSION='1.0.2';
 const APP_DATE='4 Dec 2026';
 const CHANGELOG=[
+  {v:'1.0.2',d:'4 Dec 2026',items:[
+    'Second check: compared each explanation with its keyed answer.',
+    'Corrected: EEC approach idle schedule below 19,000 ft MSL (current FCOM), brake accumulator pressurised by system B, TCAS TRAFFIC message with TFC off (MAP, MAP CTR, VOR, APP).',
+    'Explanations fixed where they described the twin question (minimum rest away from base, TUC at 35,000 ft, moderate icing, de-icing steps).'
+  ]},
+  {v:'1.0.1',d:'4 Dec 2026',items:[
+    'Fixed questions where two options said the same thing in different words (for example the APU load-shedding question): only one correct option is shown now.',
+    'Corrected wrong answer keys found in the question banks (autobrake disarm, THR HLD to 800 ft above field elevation, RFFS category 7, APU start at L1 door, MED passenger briefing and others).',
+    'Duplicate questions merged; questions with no valid distractors removed. Now 3,302 questions.'
+  ]},
   {v:'1.0.0',d:'4 Dec 2026',items:[
     'First offline version: installable on iPhone, iPad and computer, works without internet after the first opening.',
     '3,329 questions in 36 topics; open questions turned into multiple choice.',
