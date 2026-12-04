@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>737 Quiz</title>
+<meta name="theme-color" content="#0e1e3a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="737 Quiz">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{
+  color-scheme:light dark;
+  --navy:#0e1e3a;--navy2:#172c52;--amber:#f5a623;--amber-ink:#8a5a00;
+  --bg:light-dark(#eef1f5,#0b1220);--card:light-dark(#ffffff,#141d2e);--soft:light-dark(#f4f6f9,#1b2538);
+  --ink:light-dark(#121a2a,#e8ecf3);--mut:light-dark(#5b6577,#97a2b6);--line:light-dark(#dde2ea,#283349);
+  --ok:light-dark(#1d7a3e,#58cf83);--bad:light-dark(#b42318,#ff7b70);--blue:light-dark(#1d5fd1,#7fb0ff);--warn:light-dark(#9a5b00,#f5b851);
+  --r:16px;--sh:0 1px 2px rgb(10 20 40/.06),0 4px 14px rgb(10 20 40/.06);
+  --safe-b:env(safe-area-inset-bottom,0px);--safe-t:env(safe-area-inset-top,0px);
+}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.15;letter-spacing:-.01em;text-wrap:balance}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;padding-top:var(--safe-t)}
+.top .in{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:10px 16px;min-height:56px}
+.top img{width:32px;height:32px;border-radius:8px}
+.top h1{font-size:19px;font-weight:700;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top .sub{font-size:12px;color:#aab6cc;font-weight:500;display:block}
+.iconbtn{background:rgb(255 255 255/.1);border:0;border-radius:10px;min-width:44px;height:40px;padding:0 12px;color:#fff;font-size:14px;font-weight:600;display:grid;place-items:center}
+
+/* layout */
+.wrap{max-width:760px;margin:0 auto;padding:16px 16px calc(96px + var(--safe-b))}
+.screen{display:none}.screen.on{display:block;animation:fade .18s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin:0 0 14px;box-shadow:var(--sh)}
+.card h2{font-size:20px;font-weight:700;margin-bottom:4px}
+.lead{color:var(--mut);font-size:14px;margin:0 0 12px}
+.sec{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:22px 4px 8px}
+
+/* hero */
+.hero{background:linear-gradient(140deg,var(--navy),var(--navy2));color:#fff;border-radius:20px;padding:20px;margin-bottom:14px;box-shadow:var(--sh)}
+.hero .row1{display:flex;align-items:center;gap:18px}
+.ring{--p:0;width:96px;height:96px;flex:none;border-radius:50%;background:conic-gradient(var(--amber) calc(var(--p)*1%),rgb(255 255 255/.14) 0);display:grid;place-items:center}
+.ring div{width:76px;height:76px;border-radius:50%;background:var(--navy);display:grid;place-items:center;text-align:center;line-height:1}
+.ring b{font-size:24px}.ring small{display:block;font-size:10px;color:#aab6cc;margin-top:3px;letter-spacing:.04em}
+.hero h2{font-size:22px;margin-bottom:4px}.hero p{margin:0;color:#c9d3e6;font-size:14px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.kpi{background:rgb(255 255 255/.07);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:20px}.kpi span{font-size:12px;color:#aab6cc}
+
+/* tiles */
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile{display:flex;flex-direction:column;gap:6px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;min-height:112px;box-shadow:var(--sh)}
+.tile .ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--amber) 18%,transparent);color:var(--amber-ink);font-size:18px}
+@media (prefers-color-scheme:dark){.tile .ic{color:var(--amber)}}
+.tile b{font-size:16px}.tile span{font-size:13px;color:var(--mut)}
+.tile.primary{background:var(--amber);border-color:var(--amber);color:#1b1300}.tile.primary span{color:#4a3500}.tile.primary .ic{background:rgb(0 0 0/.1);color:#1b1300}
+
+/* controls */
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.seg{display:flex;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px;overflow-x:auto}
+.seg button{flex:1;border:0;background:none;border-radius:9px;padding:9px 10px;min-height:40px;font-size:14px;font-weight:600;color:var(--mut);white-space:nowrap}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:var(--sh)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--soft);border-radius:999px;padding:7px 12px;min-height:36px;font-size:13px;font-weight:500}
+.chip[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+@media (prefers-color-scheme:dark){.chip[aria-pressed=true]{background:var(--amber);border-color:var(--amber);color:#1b1300}}
+.field{margin:14px 0 0}.field>label{display:block;font-size:13px;font-weight:600;color:var(--mut);margin-bottom:6px}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:15px}
+.sw:first-child{border-top:0}
+.sw input{appearance:none;width:46px;height:28px;border-radius:14px;background:var(--line);position:relative;flex:none;transition:background .15s}
+.sw input::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgb(0 0 0/.3);transition:transform .15s}
+.sw input:checked{background:var(--ok)}.sw input:checked::after{transform:translateX(18px)}
+.btn{border:0;border-radius:12px;padding:12px 18px;min-height:50px;font-weight:700;font-size:16px;background:var(--navy);color:#fff;width:100%}
+@media (prefers-color-scheme:dark){.btn{background:var(--amber);color:#1b1300}}
+.btn.alt{background:var(--soft);color:var(--ink);border:1px solid var(--line);font-weight:600}
+.btn.sm{width:auto;min-height:42px;padding:8px 14px;font-size:14px}
+.note{font-size:13px;color:var(--mut)}
+input[type=number],input[type=search]{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:44px;font-size:16px;width:100%}
+
+/* lists */
+.list{display:flex;flex-direction:column;gap:8px}
+.item{display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:center;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-height:60px;box-shadow:var(--sh)}
+.item b{font-size:15px;font-weight:600}.item small{color:var(--mut);font-size:13px;font-variant-numeric:tabular-nums}
+.bar{grid-column:1/-1;height:6px;background:var(--soft);border-radius:3px;overflow:hidden;display:flex}
+.bar i{display:block;height:100%}
+.rtc-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.rtc-h h2{font-size:22px}.pill{font-size:12px;font-weight:700;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--mut)}
+
+/* bottom nav */
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding-bottom:var(--safe-b)}
+.nav .in{max-width:760px;margin:0 auto;display:grid;grid-template-columns:repeat(6,1fr)}
+.nav a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px 6px;text-decoration:none;color:var(--mut);font-size:11px;font-weight:600;min-height:56px}
+.nav a svg{width:24px;height:24px}
+.nav a[aria-current=page]{color:var(--ink)}.nav a[aria-current=page] svg{color:var(--amber)}
+body.inquiz .nav{display:none}
+
+/* quiz */
+.qtop{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin:2px 2px 8px;font-variant-numeric:tabular-nums}
+.pbar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:14px}.pbar i{display:block;height:100%;background:var(--amber);transition:width .3s}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tag{font-size:12px;font-weight:600;border-radius:7px;padding:3px 8px;background:var(--soft);border:1px solid var(--line);color:var(--mut)}
+.tag.ok{color:var(--ok)}.tag.fix,.tag.upd{color:var(--blue)}.tag.flag{color:var(--warn)}.tag.rtc{color:var(--amber-ink);border-color:color-mix(in srgb,var(--amber) 50%,var(--line))}
+@media (prefers-color-scheme:dark){.tag.rtc{color:var(--amber)}}
+.qtext{font-size:18px;font-weight:600;line-height:1.45;margin:2px 0 16px}
+.opt{display:flex;gap:12px;width:100%;text-align:left;background:var(--soft);border:2px solid var(--line);border-radius:14px;padding:12px 14px;margin:8px 0;min-height:54px;align-items:flex-start;font-size:15.5px;line-height:1.4}
+.opt .l{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:13px;font-weight:800;background:var(--card);border:1px solid var(--line);color:var(--mut)}
+.opt.sel{border-color:var(--blue)}
+.opt.good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--soft))}.opt.good .l{background:var(--ok);color:#fff;border-color:var(--ok)}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--soft))}.opt.wrong .l{background:var(--bad);color:#fff;border-color:var(--bad)}
+.fb{margin-top:14px;padding:14px 16px;border-radius:14px;background:var(--soft);border-left:5px solid var(--mut)}
+.fb.y{border-left-color:var(--ok)}.fb.n{border-left-color:var(--bad)}
+.fb h3{font-size:18px;margin-bottom:4px}.fb p{margin:6px 0;font-size:15px}
+details{margin-top:10px}summary{cursor:pointer;color:var(--blue);min-height:32px;font-size:14px;font-weight:600}
+.ver{font-size:14px;padding:8px 0;border-top:1px solid var(--line)}
+.qctl{position:sticky;bottom:0;display:flex;gap:8px;padding:12px 0 calc(12px + var(--safe-b));background:linear-gradient(transparent,var(--bg) 30%)}
+.qctl .btn{flex:1}.qctl .btn.alt{flex:0 0 auto;width:auto}
+.sum{text-align:center;padding:28px 10px}
+.sum .ring{margin:0 auto 12px;width:130px;height:130px}.sum .ring div{width:104px;height:104px;background:var(--card);color:var(--ink)}.sum .ring b{font-size:32px}
+.log{font-size:14px}.log h3{font-size:15px;margin:14px 0 4px}.log ul{margin:0;padding-left:18px;color:var(--mut)}
+.banner{display:none;background:var(--amber);color:#1b1300;font-weight:600;font-size:14px;text-align:center;padding:10px 16px}
+.banner button{background:#1b1300;color:#fff;border:0;border-radius:8px;padding:6px 10px;margin-left:8px;font-weight:700}
+.ord{display:flex;flex-direction:column;gap:8px}
+.ostep{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;background:var(--soft);border:2px solid var(--line);border-radius:12px;padding:10px 12px;min-height:48px;font-size:15px;line-height:1.35}
+.ostep .n{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:13px;font-weight:800;background:var(--card);border:1px solid var(--line);color:var(--mut)}
+.ostep.used{opacity:.35}
+.ostep.placed .n{background:var(--navy);border-color:var(--navy);color:#fff}
+.ostep.good{border-color:var(--ok)}.ostep.good .n{background:var(--ok);border-color:var(--ok);color:#fff}
+.ostep.wrong{border-color:var(--bad)}.ostep.wrong .n{background:var(--bad);border-color:var(--bad);color:#fff}
+.ostep small{display:block;color:var(--mut);font-size:13px}
+.qref{font-size:13px;color:var(--mut);margin:-8px 0 12px}
+.cl{border-top:1px solid var(--line);padding:10px 0}.cl:first-of-type{border-top:0}
+.cl b{display:block}.cl ol{margin:6px 0 0;padding-left:22px;font-size:14px}.cl li{margin:3px 0}.cl li span{color:var(--mut)}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <img src="icon-192.png" alt="" id="logo">
+  <button class="iconbtn" id="back" hidden aria-label="Back">‹ Back</button>
+  <h1 id="ttl">737 Quiz<span class="sub" id="subttl"></span></h1>
+  <button class="iconbtn" id="themeBtn" aria-label="Change theme">◐</button>
+</div></header>
+<div class="banner" id="upd">A new version is available.<button id="updGo">Update</button></div>
+
+<main class="wrap">
+<!-- HOME -->
+<section class="screen" id="s-home">
+  <div class="hero">
+    <div class="row1">
+      <div class="ring" id="ring"><div><span><b id="hPct">0%</b><small>COVERED</small></span></div></div>
+      <div><h2>737-800 question bank</h2><p id="hInfo">Loading questions…</p></div>
+    </div>
+    <div class="kpis"><div class="kpi"><b id="kSeen">–</b><span>seen</span></div><div class="kpi"><b id="kAcc">–</b><span>correct</span></div><div class="kpi"><b id="kWrong">–</b><span>to review</span></div></div>
+  </div>
+  <div class="tiles">
+    <button class="tile primary" data-go="test"><span class="ic">▶</span><b>Random test</b><span>Choose size, topics and source</span></button>
+    <button class="tile" data-go="rtc"><span class="ic">★</span><b>Route to Command</b><span id="tRtc">RTC1, RTC2, RTC3 only</span></button>
+    <button class="tile" data-go="topics"><span class="ic">≡</span><b>Study by topic</b><span>All questions of one topic</span></button>
+    <button class="tile" id="tWrong"><span class="ic">↻</span><b>My mistakes</b><span id="tWrongN">Questions I got wrong</span></button>
+  </div>
+  <p class="sec">Continue</p>
+  <div class="list" id="recent"></div>
+</section>
+
+<!-- TEST SETUP -->
+<section class="screen" id="s-test">
+  <div class="card">
+    <h2>Random test</h2>
+    <p class="lead">One version of each question, shuffled. The answer and explanation appear after each question.</p>
+    <div class="field"><label>Source</label><div class="seg" id="srcSeg">
+      <button data-src="all" aria-pressed="true">All</button><button data-src="rtc" aria-pressed="false">RTC</button><button data-src="RTC1" aria-pressed="false">RTC1</button><button data-src="RTC2" aria-pressed="false">RTC2</button><button data-src="RTC3" aria-pressed="false">RTC3</button>
+    </div></div>
+    <div class="field"><label>Number of questions</label><div class="seg" id="nSeg">
+      <button data-n="10" aria-pressed="false">10</button><button data-n="20" aria-pressed="true">20</button><button data-n="40" aria-pressed="false">40</button><button data-n="60" aria-pressed="false">60</button><button data-n="0" aria-pressed="false">Other</button>
+    </div><input type="number" id="nCustom" min="1" max="999" placeholder="Number of questions" hidden style="margin-top:8px"></div>
+    <div class="field"><label>Topics <span class="note" id="selInfo"></span></label>
+      <div class="row" style="margin-bottom:8px"><button class="btn alt sm" id="allCats">Select all</button><button class="btn alt sm" id="noCats">Clear</button></div>
+      <div class="chips" id="pick"></div></div>
+  </div>
+  <div class="card">
+    <label class="sw"><span>Favour questions I got wrong or haven't seen</span><input type="checkbox" id="prefWeak" checked></label>
+    <label class="sw"><span>Include calculation questions</span><input type="checkbox" id="incCalc"></label>
+    <label class="sw"><span>Include open questions turned into multiple choice</span><input type="checkbox" id="incConv" checked></label>
+    <label class="sw"><span>Only questions verified against the manuals</span><input type="checkbox" id="onlyVer"></label>
+  </div>
+  <button class="btn" id="go">Start test</button>
+  <p class="note" id="poolInfo" style="text-align:center"></p>
+</section>
+
+<!-- RTC -->
+<section class="screen" id="s-rtc">
+  <p class="lead" style="margin:0 4px 6px">Questions from the Route to Command question banks, grouped as in the original exams.</p>
+  <div id="rtcList"></div>
+</section>
+
+<!-- MEMORY -->
+<section class="screen" id="s-memory">
+  <div class="card">
+    <h2>Memory items</h2>
+    <p class="lead">From the 737-800 QRH: non-normal checklists with memory items, plus the stall, terrain and windshear manoeuvres (pilot flying actions).</p>
+    <div class="list">
+      <button class="item" data-md="order"><b>Put the steps in order</b><small>tap in sequence</small></button>
+      <button class="item" data-md="action"><b>Complete the action</b><small>item → action</small></button>
+      <button class="item" data-md="which"><b>Which checklist?</b><small>condition → checklist</small></button>
+      <button class="item" data-md="mix"><b>Mixed drill</b><small>all three</small></button>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Checklists</h2>
+    <p class="lead">Tap to include or exclude a checklist from the drills.</p>
+    <div class="row" style="margin-bottom:8px"><button class="btn alt sm" id="mAll">Select all</button><button class="btn alt sm" id="mNone">Clear</button></div>
+    <div class="chips" id="mPick"></div>
+  </div>
+  <div class="card"><details><summary>Read all memory items</summary><div id="mRead"></div></details></div>
+</section>
+
+<!-- TOPICS -->
+<section class="screen" id="s-topics">
+  <div class="seg" id="topSrc" style="margin-bottom:12px"><button data-src="all" aria-pressed="true">All questions</button><button data-src="rtc" aria-pressed="false">Route to Command only</button></div>
+  <div id="topics"></div>
+</section>
+
+<!-- REVIEW -->
+<section class="screen" id="s-review">
+  <div class="card">
+    <h2>Review</h2>
+    <div class="list" style="margin-top:10px">
+      <button class="item" id="rWrong"><b>My mistakes</b><small id="rWrongN"></small></button>
+      <button class="item" id="rStar"><b>Starred</b><small id="rStarN"></small></button>
+      <button class="item" id="rCalc"><b>Calculations</b><small id="rCalcN"></small></button>
+      <button class="item" id="rFlag"><b>Questions with doubts</b><small id="rFlagN"></small></button>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Search</h2>
+    <div class="row" style="flex-wrap:nowrap"><input type="search" id="q" placeholder="Word or phrase…"><button class="btn sm" id="qGo">Search</button></div>
+  </div>
+  <div class="card">
+    <h2>Progress</h2>
+    <p class="lead">Progress is stored on this device only. Save a backup file to move it to another device.</p>
+    <div class="row"><button class="btn alt sm" id="exp">Save backup</button><button class="btn alt sm" id="impB">Load backup</button><input type="file" id="imp" accept="application/json,.json" hidden><button class="btn alt sm" id="reset">Reset</button></div>
+    <p class="note" id="progNote"></p>
+  </div>
+  <div class="card log">
+    <h2>About</h2>
+    <p class="lead" id="aboutV"></p>
+    <p class="note"><b>Badges.</b> <i>Verified</i>: checked against the current manuals. <i>Corrected</i>: the original answer was wrong. <i>Updated</i>: answer changed to match current manuals. <i>Doubt</i>: conflicts with the manuals or the topic has changed. <i>Not verified</i>: not found in the manuals, original answer kept.</p>
+    <details><summary>Changelog</summary><div id="clog"></div></details>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section class="screen" id="s-quiz">
+  <div class="qtop"><span id="pTxt"></span><span id="pScore"></span></div>
+  <div class="pbar"><i id="pBar"></i></div>
+  <div id="card"></div>
+</section>
+</main>
+
+<nav class="nav"><div class="in">
+  <a href="#home" data-n="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
+  <a href="#test" data-n="test"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 8l6 4-6 4z" fill="currentColor"/></svg>Test</a>
+  <a href="#rtc" data-n="rtc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18h16M6 18V9l6-4 6 4v9M10 18v-5h4v5"/></svg>RTC</a>
+  <a href="#memory" data-n="memory"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6M10 4v3M14 4v3"/><rect x="5" y="7" width="14" height="13" rx="2"/><path d="M9 12l2 2 4-4"/></svg>Memory</a>
+  <a href="#topics" data-n="topics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Topics</a>
+  <a href="#review" data-n="review"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h12l4 4v12H4z"/><path d="M8 12h8M8 16h5"/></svg>Review</a>
+</div></nav>
+
+<script>
+const APP_VERSION='1.0.0';
+const APP_DATE='4 Dec 2026';
+const CHANGELOG=[
+  {v:'1.0.0',d:'4 Dec 2026',items:[
+    'First offline version: installable on iPhone, iPad and computer, works without internet after the first opening.',
+    '3,329 questions in 36 topics; open questions turned into multiple choice.',
+    'Every question checked against the current manuals (FCOM 737-800 and 8200, QRH, OM-A issue 27, OM-B, OM-C, SEP, MEL, AWOG, WOG, DIAIM, FAA HOT 2026-27, Oceanic Guide, RA210).',
+    'Route to Command section and filter: practise only RTC1, RTC2 or RTC3 questions.',
+    'Progress saved on the device, with backup file to move it between devices.'
+  ]}
+];
+</script>
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ST={ok:'Verified',fix:'Corrected',upd:'Updated',flag:'Doubt',nv:'Not verified'};
+const KEY='q737-progress-v1', PREF='q737-prefs-v1';
+let D=null,P={},star={},recent=[],pref={};
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+{const s=store.get(KEY,{});P=s.p||{};star=s.s||{};recent=s.r||[];pref=store.get(PREF,{})}
+const save=()=>store.set(KEY,{p:P,s:star,r:recent});
+const rec=(id,ok)=>{const r=P[id]||[0,0,0,0];r[0]++;if(ok)r[1]++;r[2]=ok?1:0;r[3]=Date.now();P[id]=r;save()};
+
+/* theme */
+const applyTheme=()=>{if(pref.theme)document.documentElement.dataset.theme=pref.theme;else delete document.documentElement.dataset.theme};
+applyTheme();
+const TI={'':'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>',dark:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>',light:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>'};
+const themeIc=()=>{$('#themeBtn').innerHTML=TI[pref.theme||''];$('#themeBtn').title=pref.theme?pref.theme+' theme':'Automatic theme'};
+$('#themeBtn').onclick=()=>{pref.theme=pref.theme==='dark'?'light':pref.theme==='light'?'':'dark';store.set(PREF,pref);applyTheme();themeIc()};
+themeIc();
+
+/* data */
+const isRtc=(q,which)=>q.rtc&&(!which||which==='rtc'||q.rtc.some(r=>r.startsWith(which)));
+fetch('quiz_data.json').then(r=>r.json()).then(d=>{
+  D=d;D.byCl={};for(const q of D.q)(D.byCl[q.cl]=D.byCl[q.cl]||[]).push(q);
+  D.byId={};for(const q of D.q)D.byId[q.id]=q;
+  buildTest();route();
+}).catch(()=>{$('#hInfo').textContent='Could not load the questions. Open the app once with internet.'});
+
+/* routing */
+const TITLES={home:['737 Quiz',''],test:['Random test',''],rtc:['Route to Command',''],topics:['Study by topic',''],review:['Review','']};
+let S=null;
+function go(name){location.hash=name}
+window.addEventListener('hashchange',route);
+function route(){
+  if(!D)return;
+  let h=(location.hash||'#home').slice(1);
+  if(h==='quiz'&&!S)h='home';
+  if(h!=='quiz'&&S&&S.active){S.active=false}
+  $$('.screen').forEach(s=>s.classList.toggle('on',s.id==='s-'+h));
+  $$('.nav a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.n===h)||a.dataset.n===h&&a.setAttribute('aria-current','page'));
+  $$('.nav a').forEach(a=>{if(a.dataset.n===h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  document.body.classList.toggle('inquiz',h==='quiz');
+  $('#back').hidden=h!=='quiz';$('#logo').hidden=h==='quiz';
+  if(h!=='quiz'){const t=TITLES[h]||TITLES.home;$('#ttl').firstChild.textContent=t[0];$('#subttl').textContent=t[1]}
+  ({home:renderHome,rtc:renderRtc,topics:renderTopics,review:renderReview,test:poolInfo,memory:()=>renderMem()})[h]?.();
+  scrollTo(0,0);
+}
+$$('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+$('#back').onclick=()=>{S=null;history.length>1?history.back():go('home')};
+
+/* stats helpers */
+const stat=qs=>{let ok=0,bad=0;for(const q of qs){const r=P[q.id];if(r)r[2]?ok++:bad++}return{n:qs.length,ok,bad}};
+const bar=s=>`<span class="bar"><i style="width:${s.ok/s.n*100}%;background:var(--ok)"></i><i style="width:${s.bad/s.n*100}%;background:var(--bad)"></i></span>`;
+
+/* home */
+function renderHome(){
+  const tot=D.q.length,s=stat(D.q);let a=0,c=0;for(const k in P){a+=P[k][0];c+=P[k][1]}
+  const pct=Math.round((s.ok+s.bad)/tot*100);
+  $('#ring').style.setProperty('--p',pct);$('#hPct').textContent=pct+'%';
+  const ver=D.q.filter(q=>['ok','fix','upd'].includes(q.s)).length;
+  $('#hInfo').textContent=`${tot.toLocaleString('en')} questions · ${Math.round(ver/tot*100)}% verified against the manuals`;
+  $('#kSeen').textContent=(s.ok+s.bad).toLocaleString('en');$('#kAcc').textContent=a?Math.round(c/a*100)+'%':'–';$('#kWrong').textContent=s.bad;
+  $('#tWrongN').textContent=s.bad?`${s.bad} to review`:'Nothing to review yet';
+  $('#tRtc').textContent=`${D.q.filter(q=>q.rtc).length} questions from RTC1–3`;
+  const rl=recent.filter(r=>r.k).slice(0,3);
+  $('#recent').innerHTML=rl.length?rl.map((r,i)=>{const qs=listFor(r.k);const st=stat(qs);return `<button class="item" data-rec="${i}"><b>${esc(r.t)}</b><small>${st.ok+st.bad}/${st.n}</small>${bar(st)}</button>`}).join(''):'<p class="note" style="margin:0 4px">Start a test or a topic: it will appear here.</p>';
+  $('#recent').onclick=e=>{const b=e.target.closest('[data-rec]');if(!b)return;const r=rl[+b.dataset.rec];start(listFor(r.k),r.t,false,r.k)};
+}
+$('#tWrong').onclick=()=>$('#rWrong').click();
+
+/* list keys for "continue" */
+function listFor(k){
+  const [t,v]=k.split(':');
+  if(t==='cat')return D.q.filter(q=>q.c===v);
+  if(t==='catr')return D.q.filter(q=>q.c===v&&q.rtc);
+  if(t==='rtcs')return D.q.filter(q=>q.rtc&&q.rtc.includes(v));
+  if(t==='rtc')return D.q.filter(q=>isRtc(q,v));
+  return [];
+}
+function remember(k,t){if(!k)return;recent=[{k,t},...recent.filter(r=>r.k!==k)].slice(0,6);save()}
+
+/* RTC */
+function renderRtc(){
+  let h='';
+  for(const ex of ['RTC1','RTC2','RTC3']){
+    const qs=D.q.filter(q=>isRtc(q,ex)),st=stat(qs);
+    const secs=[...new Set(qs.flatMap(q=>q.rtc.filter(r=>r.startsWith(ex))))].sort();
+    h+=`<div class="card"><div class="rtc-h"><h2>${ex}</h2><span class="pill">${st.ok+st.bad}/${st.n} done</span></div>${bar(st).replace('class="bar"','class="bar" style="margin:10px 0 14px"')}
+     <div class="row" style="margin-bottom:12px"><button class="btn sm" data-rt="${ex}">Random 20</button><button class="btn alt sm" data-ra="${ex}">All ${st.n} in order</button></div>
+     <div class="list">${secs.map(sx=>{const sq=qs.filter(q=>q.rtc.includes(sx)),ss=stat(sq);return `<button class="item" data-rs="${esc(sx)}"><b>${esc(sx.split(' · ')[1]||sx)}</b><small>${ss.ok+ss.bad}/${ss.n}</small>${bar(ss)}</button>`}).join('')}</div></div>`;
+  }
+  $('#rtcList').innerHTML=h;
+}
+$('#rtcList').onclick=e=>{
+  const t=e.target.closest('[data-rt],[data-ra],[data-rs]');if(!t)return;
+  if(t.dataset.rt){const ex=t.dataset.rt;start(pickRandom(D.q.filter(q=>isRtc(q,ex)),20,true),ex+' · random',true)}
+  else if(t.dataset.ra){const ex=t.dataset.ra;start(D.q.filter(q=>isRtc(q,ex)),ex+' · all questions',false,'rtc:'+ex)}
+  else{const sx=t.dataset.rs;start(D.q.filter(q=>q.rtc&&q.rtc.includes(sx)),sx,false,'rtcs:'+sx)}
+};
+
+/* topics */
+let topSrc='all';
+$('#topSrc').onclick=e=>{const b=e.target.closest('[data-src]');if(!b)return;topSrc=b.dataset.src;$$('#topSrc button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderTopics()};
+function renderTopics(){
+  let h='';
+  for(const g in D.groups){
+    const items=D.groups[g].map(c=>{const qs=D.q.filter(q=>q.c===c&&(topSrc==='all'||q.rtc));return qs.length?[c,qs]:null}).filter(Boolean);
+    if(!items.length)continue;
+    h+=`<p class="sec">${esc(g)}</p><div class="list">`+items.map(([c,qs])=>{const st=stat(qs);return `<button class="item" data-t="${c}"><b>${esc(D.cats[c])}</b><small>${st.ok+st.bad}/${st.n}</small>${bar(st)}</button>`}).join('')+'</div>';
+  }
+  $('#topics').innerHTML=h||'<p class="note">No questions.</p>';
+}
+$('#topics').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;const c=b.dataset.t,r=topSrc==='rtc';start(D.q.filter(q=>q.c===c&&(!r||q.rtc)),D.cats[c]+(r?' · RTC':''),false,(r?'catr:':'cat:')+c)};
+
+/* test setup */
+let sel=new Set(),N=20,src='all';
+function buildTest(){
+  if(pref.src)src=pref.src;if(pref.n)N=pref.n;
+  $$('#srcSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.src===src));
+  $$('#nSeg button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===N));
+  if(![10,20,40,60].includes(N)){$('#nSeg [data-n="0"]').setAttribute('aria-pressed','true');$('#nCustom').hidden=false;$('#nCustom').value=N}
+  for(const id of ['prefWeak','incCalc','incConv','onlyVer'])if(pref[id]!==undefined)$('#'+id).checked=pref[id];
+  renderPick();
+}
+function renderPick(){
+  let h='';for(const g in D.groups)h+=D.groups[g].filter(c=>D.q.some(q=>q.c===c&&srcOk(q))).map(c=>`<button class="chip" data-c="${c}" aria-pressed="${sel.has(c)}">${esc(D.cats[c])}</button>`).join('');
+  $('#pick').innerHTML=h;for(const c of [...sel])if(!$(`#pick [data-c="${c}"]`))sel.delete(c);selInfo();poolInfo();
+}
+const srcOk=q=>src==='all'||isRtc(q,src);
+$('#srcSeg').onclick=e=>{const b=e.target.closest('[data-src]');if(!b)return;src=b.dataset.src;pref.src=src;store.set(PREF,pref);$$('#srcSeg button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderPick()};
+$('#nSeg').onclick=e=>{const b=e.target.closest('[data-n]');if(!b)return;$$('#nSeg button').forEach(x=>x.setAttribute('aria-pressed',x===b));const n=+b.dataset.n;$('#nCustom').hidden=n!==0;if(n){N=n;pref.n=N;store.set(PREF,pref)}else $('#nCustom').focus();poolInfo()};
+$('#nCustom').oninput=e=>{const v=parseInt(e.target.value);if(v>0){N=v;pref.n=N;store.set(PREF,pref)}poolInfo()};
+$('#pick').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;const c=b.dataset.c;sel.has(c)?sel.delete(c):sel.add(c);b.setAttribute('aria-pressed',sel.has(c));selInfo();poolInfo()};
+$('#allCats').onclick=()=>{$$('#pick .chip').forEach(b=>{sel.add(b.dataset.c);b.setAttribute('aria-pressed','true')});selInfo();poolInfo()};
+$('#noCats').onclick=()=>{sel.clear();$$('#pick .chip').forEach(b=>b.setAttribute('aria-pressed','false'));selInfo();poolInfo()};
+for(const id of ['prefWeak','incCalc','incConv','onlyVer'])$('#'+id).onchange=e=>{pref[id]=e.target.checked;store.set(PREF,pref);poolInfo()};
+function selInfo(){$('#selInfo').textContent=sel.size?`· ${sel.size} selected`:'· none selected = all'}
+const pool=()=>D.q.filter(q=>srcOk(q)&&(!sel.size||sel.has(q.c))&&($('#incCalc').checked||!q.calc)&&($('#incConv').checked||!q.conv)&&(!$('#onlyVer').checked||['ok','fix','upd'].includes(q.s)));
+function poolInfo(){if(!D)return;const p=pool(),cl=new Set(p.map(q=>q.cl)).size;$('#poolInfo').textContent=`${cl.toLocaleString('en')} different questions available${cl<N?' – the test will be shorter':''}`}
+function pickRandom(p,n,weak){
+  const w=q=>{const r=P[q.id];return r?(r[2]?1:6):4};
+  const order=weak?p.map(q=>[q,-Math.log(Math.random())/w(q)]).sort((a,b)=>a[1]-b[1]).map(x=>x[0]):shuffle(p);
+  const used=new Set(),out=[];for(const q of order){if(used.has(q.cl))continue;used.add(q.cl);out.push(q);if(out.length>=n)break}return out;
+}
+$('#go').onclick=()=>{const p=pool();if(!p.length){$('#poolInfo').textContent='No questions match these settings.';return}
+  const t=src==='all'?'Random test':(src==='rtc'?'RTC':src)+' · random test';start(pickRandom(p,N,$('#prefWeak').checked),t,true)};
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+
+/* review */
+function renderReview(){
+  $('#rWrongN').textContent=D.q.filter(q=>P[q.id]&&!P[q.id][2]).length;
+  $('#rStarN').textContent=Object.keys(star).length;
+  $('#rCalcN').textContent=D.q.filter(q=>q.calc).length;
+  $('#rFlagN').textContent=D.q.filter(q=>q.s==='flag').length;
+  const n=Object.keys(P).length;$('#progNote').textContent=n?`${n.toLocaleString('en')} questions answered on this device.`:'No progress yet.';
+  $('#aboutV').textContent=`Version ${APP_VERSION} · ${APP_DATE} · data checked ${D.built||''}`;
+  $('#clog').innerHTML=CHANGELOG.map(c=>`<h3>${c.v} · ${c.d}</h3><ul>${c.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>`).join('');
+}
+const flash=(b,t)=>{const s=b.querySelector('small')||b,o=s.textContent;s.textContent=t;setTimeout(()=>s.textContent=o,1500)};
+$('#rWrong').onclick=()=>{const l=D.q.filter(q=>P[q.id]&&!P[q.id][2]);l.length?start(shuffle(l),'My mistakes',true):flash($('#rWrong'),'None yet')};
+$('#rStar').onclick=()=>{const l=D.q.filter(q=>star[q.id]);l.length?start(l,'Starred',false):flash($('#rStar'),'None yet')};
+$('#rCalc').onclick=()=>start(D.q.filter(q=>q.calc),'Calculations',false);
+$('#rFlag').onclick=()=>start(D.q.filter(q=>q.s==='flag'),'Questions with doubts',false);
+$('#qGo').onclick=()=>{const t=$('#q').value.trim().toLowerCase();if(!t)return;const l=D.q.filter(q=>q.q.toLowerCase().includes(t)||q.o.some(o=>o.toLowerCase().includes(t)));l.length?start(l,'Search: '+$('#q').value,false):($('#q').value='',$('#q').placeholder='No match – try another word')};
+$('#q').onkeydown=e=>{if(e.key==='Enter')$('#qGo').click()};
+$('#exp').onclick=()=>{const b=new Blob([JSON.stringify({app:'737quiz',v:APP_VERSION,t:Date.now(),p:P,s:star,r:recent})],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='737-quiz-backup-'+new Date().toISOString().slice(0,10)+'.json';document.body.append(a);a.click();a.remove()};
+$('#impB').onclick=()=>$('#imp').click();
+$('#imp').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const r=JSON.parse(await f.text());if(r.app!=='737quiz')throw 0;for(const k in r.p){const a=P[k],b=r.p[k];if(!a||b[3]>a[3])P[k]=b}Object.assign(star,r.s||{});save();renderReview();$('#progNote').textContent='Backup loaded and merged with this device.'}catch(_){$('#progNote').textContent='This file is not a 737 Quiz backup.'}e.target.value=''};
+let rArm=0;$('#reset').onclick=()=>{if(!rArm){rArm=1;$('#reset').textContent='Tap again to reset';setTimeout(()=>{rArm=0;$('#reset').textContent='Reset'},3000);return}P={};star={};recent=[];save();rArm=0;$('#reset').textContent='Reset';renderReview()};
+
+/* quiz */
+function start(list,title,test,key){
+  if(!list.length)return;remember(key,title);
+  S={list,i:0,score:0,done:0,test,title,active:true};
+  $('#ttl').firstChild.textContent=title;$('#subttl').textContent='';
+  if(location.hash!=='#quiz')location.hash='quiz';else route();
+  show();
+}
+var show=function(){
+  const q=S.list[S.i];if(!q)return summary();
+  $('#pTxt').textContent=`Question ${S.i+1} of ${S.list.length}`;
+  $('#pScore').textContent=S.done?`${S.score}/${S.done} correct`:'';
+  $('#pBar').style.width=(S.i/S.list.length*100)+'%';
+  const order=shuffle(q.o.map((o,i)=>i)),multi=q.k.length>1;
+  S.cur={q,order,picked:new Set(),answered:false};
+  $('#card').innerHTML=`<div class="card"><div class="meta"><span class="tag">${esc(D.cats[q.c])}</span>${q.rtc?`<span class="tag rtc">${esc([...new Set(q.rtc.map(r=>r.slice(0,4)))].join(' '))}</span>`:''}${q.calc?'<span class="tag">Calculation</span>':''}${multi?'<span class="tag">Select all that apply</span>':''}</div>
+   <div class="qtext">${esc(q.q)}</div>
+   <div id="opts">${order.map((oi,n)=>`<button class="opt" data-i="${oi}"><span class="l">${'ABCDEF'[n]}</span><span>${esc(q.o[oi])}</span></button>`).join('')}</div>
+   <div id="fbx"></div></div>
+   <div class="qctl">${multi?'<button class="btn" id="chk">Check</button>':''}<button class="btn alt" id="starB" aria-label="Star">${star[q.id]?'★':'☆'}</button><button class="btn alt" id="nxt">Skip</button></div>`;
+  $('#opts').onclick=e=>{const b=e.target.closest('.opt');if(!b||S.cur.answered)return;const i=+b.dataset.i;
+    if(multi){S.cur.picked.has(i)?S.cur.picked.delete(i):S.cur.picked.add(i);b.classList.toggle('sel')}else{S.cur.picked=new Set([i]);answer()}};
+  if(multi)$('#chk').onclick=()=>{if(S.cur.picked.size)answer()};
+  $('#starB').onclick=()=>{star[q.id]?delete star[q.id]:star[q.id]=1;save();$('#starB').textContent=star[q.id]?'★':'☆'};
+  $('#nxt').onclick=next;
+}
+function answer(){
+  const c=S.cur,q=c.q;c.answered=true;
+  const ok=q.k.length===c.picked.size&&q.k.every(k=>c.picked.has(k));
+  S.done++;if(ok)S.score++;rec(q.id,ok);
+  for(const b of $('#opts').children){const i=+b.dataset.i;if(q.k.includes(i))b.classList.add('good');else if(c.picked.has(i))b.classList.add('wrong')}
+  const vers=(D.byCl[q.cl]||[]).filter(x=>x.id!==q.id);
+  $('#fbx').innerHTML=`<div class="fb ${ok?'y':'n'}"><h3>${ok?'Correct':'Not quite'}</h3>
+   ${ok?'':`<p><b>Answer:</b> ${q.k.map(k=>esc(q.o[k])).join(' + ')}</p>`}
+   ${q.e?`<p>${esc(q.e)}</p>`:''}
+   <div class="meta" style="margin-top:8px"><span class="tag ${q.s}">${ST[q.s]||q.s}</span>${q.r?`<span class="tag">${esc(q.r)}</span>`:''}${q.conv?'<span class="tag">Converted to multiple choice</span>':''}</div>
+   <p class="note">Source: ${q.src.map(esc).join('; ')}</p>
+   ${vers.length?`<details><summary>Other versions (${vers.length})</summary>${vers.map(v=>`<div class="ver">${esc(v.q)}<br><b>→ ${v.k.map(k=>esc(v.o[k])).join(' + ')}</b></div>`).join('')}</details>`:''}</div>`;
+  $('#chk')?.remove();
+  const n=$('#nxt');n.textContent=S.i+1<S.list.length?'Next':'Finish';n.className='btn';n.focus({preventScroll:true});
+}
+function next(){S.i++;show();scrollTo({top:0})}
+function summary(){
+  $('#pBar').style.width='100%';$('#pTxt').textContent='Done';$('#pScore').textContent='';
+  const pct=S.done?Math.round(S.score/S.done*100):0;
+  const wrong=S.list.filter(q=>P[q.id]&&!P[q.id][2]);
+  $('#card').innerHTML=`<div class="card sum"><div class="ring" style="--p:${pct}"><div><span><b>${pct}%</b><small>CORRECT</small></span></div></div>
+   <p>${S.score} correct out of ${S.done} answered${S.list.length>S.done?` · ${S.list.length-S.done} skipped`:''}</p></div>
+   <div class="qctl">${wrong.length?'<button class="btn" id="again">Review wrong answers</button>':''}<button class="btn alt" id="home2">Home</button></div>`;
+  $('#again')?.addEventListener('click',()=>start(wrong,'Review',true));
+  $('#home2').onclick=()=>{S=null;go('home')};
+}
+document.addEventListener('keydown',e=>{if(!S||!S.cur||location.hash!=='#quiz'||e.target.tagName==='INPUT')return;const n='abcdef'.indexOf(e.key.toLowerCase());
+  if(n>=0&&!S.cur.answered){$('#opts')?.children[n]?.click()}else if(e.key==='Enter'&&S.cur.answered)$('#nxt').click()});
+
+
+/* memory items */
+let MEM=[],msel=new Set();
+fetch('memory.json').then(r=>r.json()).then(m=>{MEM=m;msel=new Set(pref.msel||m.map(x=>x.id));if((location.hash||'').slice(1)==='memory')renderMem()}).catch(()=>{});
+TITLES.memory=['Memory items',''];
+function renderMem(){
+  if(!MEM.length)return;
+  $('#mPick').innerHTML=MEM.map(m=>`<button class="chip" data-m="${m.id}" aria-pressed="${msel.has(m.id)}">${esc(m.t)}</button>`).join('');
+  $('#mRead').innerHTML=MEM.map(m=>`<div class="cl"><b>${esc(m.t)}</b><span class="note">${esc(m.ref)} · ${esc(m.cond)}</span><ol>${m.steps.map(st=>`<li>${esc(st[0])} <span>— ${esc(st[1])}</span></li>`).join('')}</ol></div>`).join('');
+}
+const saveMsel=()=>{pref.msel=[...msel];store.set(PREF,pref)};
+$('#mPick').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;const id=b.dataset.m;msel.has(id)?msel.delete(id):msel.add(id);b.setAttribute('aria-pressed',msel.has(id));saveMsel()};
+$('#mAll').onclick=()=>{MEM.forEach(m=>msel.add(m.id));saveMsel();renderMem()};
+$('#mNone').onclick=()=>{msel.clear();saveMsel();renderMem()};
+$('#s-memory').addEventListener('click',e=>{const b=e.target.closest('[data-md]');if(!b)return;memDrill(b.dataset.md)});
+function memDrill(mode){
+  const pool=MEM.filter(m=>msel.has(m.id));if(!pool.length){$('#mPick').scrollIntoView({behavior:'smooth'});return}
+  const tasks=[];
+  const add=(t,m,extra)=>tasks.push({t,m,...extra});
+  for(const m of pool){
+    if(mode==='order'||mode==='mix'){if(m.steps.length>1)add('order',m)}
+    if(mode==='which'||mode==='mix')add('which',m);
+    if(mode==='action'||mode==='mix')m.steps.forEach((st,i)=>add('action',m,{i}));
+  }
+  let list=shuffle(tasks);
+  if(mode==='action')list=list.slice(0,15);
+  if(mode==='mix')list=list.slice(0,15);
+  const title={order:'Put in order',action:'Complete the action',which:'Which checklist?',mix:'Memory items drill'}[mode];
+  S={list,i:0,score:0,done:0,test:true,title,active:true,mem:true};
+  $('#ttl').firstChild.textContent=title;$('#subttl').textContent='';
+  if(location.hash!=='#quiz')location.hash='quiz';else route();
+  show();
+}
+const showQ=show;
+show=function(){if(S&&S.mem)return memShow();return showQ()};
+function memShow(){
+  const t=S.list[S.i];if(!t)return summary();
+  $('#pTxt').textContent=`Question ${S.i+1} of ${S.list.length}`;
+  $('#pScore').textContent=S.done?`${S.score}/${S.done} correct`:'';
+  $('#pBar').style.width=(S.i/S.list.length*100)+'%';
+  const m=t.m;S.cur={answered:false,t};
+  let body='';
+  if(t.t==='order'){
+    const order=shuffle(m.steps.map((s,i)=>i));S.cur.order=order;S.cur.placed=[];
+    body=`<div class="qtext">${esc(m.t)}</div><p class="qref">${esc(m.ref)} · Tap the memory items in the correct order.</p>
+     <div class="ord" id="ordSrc">${order.map(i=>`<button class="ostep" data-s="${i}"><span class="n">·</span><span>${esc(m.steps[i][0])}<small>${esc(m.steps[i][1])}</small></span></button>`).join('')}</div>`;
+  }else if(t.t==='action'){
+    const st=m.steps[t.i];const right=st[1];
+    const others=shuffle([...new Set(MEM.flatMap(x=>x.steps.map(y=>y[1])).filter(a=>a!==right))]);
+    // prefer distractors from the same checklist first
+    const same=shuffle(m.steps.map(y=>y[1]).filter(a=>a!==right));
+    const opts=shuffle([right,...[...new Set([...same,...others])].slice(0,3)]);
+    S.cur.opts=opts;S.cur.right=right;
+    body=`<div class="qtext">${esc(st[0])}</div><p class="qref">${esc(m.t)} · step ${t.i+1} of ${m.steps.length}</p>
+     <div id="opts">${opts.map((o,n)=>`<button class="opt" data-o="${n}"><span class="l">${'ABCD'[n]}</span><span>${esc(o)}</span></button>`).join('')}</div>`;
+  }else{
+    const right=m.t;const opts=shuffle([right,...shuffle(MEM.filter(x=>x.id!==m.id).map(x=>x.t)).slice(0,3)]);
+    S.cur.opts=opts;S.cur.right=right;
+    body=`<div class="qtext">${esc(m.cond)}</div><p class="qref">Which checklist or manoeuvre applies?</p>
+     <div id="opts">${opts.map((o,n)=>`<button class="opt" data-o="${n}"><span class="l">${'ABCD'[n]}</span><span>${esc(o)}</span></button>`).join('')}</div>`;
+  }
+  $('#card').innerHTML=`<div class="card"><div class="meta"><span class="tag rtc">Memory items</span></div>${body}<div id="fbx"></div></div>
+   <div class="qctl">${t.t==='order'?'<button class="btn alt" id="undo">Undo</button>':''}<button class="btn alt" id="nxt">Skip</button></div>`;
+  $('#nxt').onclick=next;
+  if(t.t==='order'){
+    $('#ordSrc').onclick=e=>{const b=e.target.closest('[data-s]');if(!b||S.cur.answered||b.classList.contains('placed'))return;S.cur.placed.push(+b.dataset.s);b.classList.add('placed');b.querySelector('.n').textContent=S.cur.placed.length;if(S.cur.placed.length===m.steps.length)memCheckOrder()};
+    $('#undo').onclick=()=>{if(S.cur.answered||!S.cur.placed.length)return;const i=S.cur.placed.pop();const b=$(`#ordSrc [data-s="${i}"]`);b.classList.remove('placed');b.querySelector('.n').textContent='·'};
+  }else{
+    $('#opts').onclick=e=>{const b=e.target.closest('.opt');if(!b||S.cur.answered)return;S.cur.answered=true;const pick=S.cur.opts[+b.dataset.o],ok=pick===S.cur.right;
+      memResult(ok);for(const x of $('#opts').children){const o=S.cur.opts[+x.dataset.o];if(o===S.cur.right)x.classList.add('good');else if(x===b)x.classList.add('wrong')}
+      memFb(ok,ok?'':`<p><b>Answer:</b> ${esc(S.cur.right)}</p>`)};
+  }
+}
+function memCheckOrder(){
+  const m=S.cur.t.m;S.cur.answered=true;let ok=true;
+  S.cur.placed.forEach((stepIdx,pos)=>{const b=$(`#ordSrc [data-s="${stepIdx}"]`);const good=m.steps[stepIdx][0]===m.steps[pos][0]&&m.steps[stepIdx][1]===m.steps[pos][1];b.classList.add(good?'good':'wrong');if(!good)ok=false});
+  // re-sort visually in the user's order
+  const src=$('#ordSrc');S.cur.placed.forEach(i=>src.append($(`#ordSrc [data-s="${i}"]`)));
+  memResult(ok);
+  memFb(ok,ok?'':`<p><b>Correct order:</b></p><ol style="margin:4px 0;padding-left:20px">${m.steps.map(st=>`<li>${esc(st[0])} — <span class="note">${esc(st[1])}</span></li>`).join('')}</ol>`);
+  $('#undo')?.remove();
+}
+function memResult(ok){S.done++;if(ok)S.score++;const t=S.cur.t;rec('m:'+t.t+':'+t.m.id+(t.i!==undefined?':'+t.i:''),ok)}
+function memFb(ok,extra){
+  const m=S.cur.t.m;
+  $('#fbx').innerHTML=`<div class="fb ${ok?'y':'n'}"><h3>${ok?'Correct':'Not quite'}</h3>${extra}<p class="note">${esc(m.t)} · ${esc(m.ref)} (737-800 QRH)</p></div>`;
+  const n=$('#nxt');n.textContent=S.i+1<S.list.length?'Next':'Finish';n.className='btn';n.focus({preventScroll:true});
+}
+
+/* service worker + update banner */
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.register('sw.js').then(reg=>{
+    const ask=w=>{$('#upd').style.display='block';$('#updGo').onclick=()=>w.postMessage('skip')};
+    if(reg.waiting&&navigator.serviceWorker.controller)ask(reg.waiting);
+    reg.addEventListener('updatefound',()=>{const w=reg.installing;w.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller)ask(w)})});
+  }).catch(()=>{});
+  let r=0;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!r){r=1;location.reload()}});
+}
+}
+</script>
+</body>
+</html>

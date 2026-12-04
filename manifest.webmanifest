@@ -1,0 +1,16 @@
+{
+  "name": "737 Quiz",
+  "short_name": "737 Quiz",
+  "description": "737-800 question bank with Route to Command and memory items, offline.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0e1e3a",
+  "theme_color": "#0e1e3a",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
