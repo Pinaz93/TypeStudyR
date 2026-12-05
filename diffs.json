@@ -1,0 +1,18 @@
+[
+{"t":"Engines","ng":"CFM56-7B26","max":"LEAP-1B27","r":"FCOM Intro / 8200 Intro"},
+{"t":"Maximum takeoff weight","ng":"77,990 kg","max":"76,200 kg","r":"FCOM L.10"},
+{"t":"Maximum landing weight","ng":"65,317 kg","max":"68,175 kg","r":"FCOM L.10"},
+{"t":"Maximum zero fuel weight","ng":"61,688 kg","max":"64,818 kg","r":"FCOM L.10"},
+{"t":"Single channel A/P MUH (EASA)","ng":"158 ft AGL","max":"111 ft AGL","r":"FCOM L.10"},
+{"t":"Speedbrake lever with flaps 40 in flight","ng":"Limit: FLIGHT detent","max":"Not beyond the ARMED detent with flaps 40","r":"FCOM 8200 L.10"},
+{"t":"Ground wind operating envelope","ng":"Not in FCOM limitations","max":"Crosswind > 43 kt: taxi thrust max; wind > 58 kt: idle (except takeoff thrust on the runway)","r":"FCOM 8200 L.10"},
+{"t":"ATRT with anti-skid inoperative","ng":"Not permitted (MEL 32-02 operational procedure)","max":"Not permitted (AFM limitation)","r":"FCOM 8200 L.10 / MEL 32-02"},
+{"t":"Stabilizer trim system","ng":"Speed Trim function","max":"Speed Trim and MCAS functions; SPEED TRIM FAIL covers both (if one fails the other is inhibited)","r":"FCOM 8200 Flight Controls"},
+{"t":"Spoilers","ng":"Hydraulic, mechanically controlled","max":"Flight spoilers electrically controlled (SCE), with Landing Attitude Modifier and Emergency Descent Speedbrakes","r":"FCOM 8200 Flight Controls"},
+{"t":"Landing Attitude Modifier (LAM)","ng":"–","max":"Flaps 30/40: symmetric flight spoiler deployment from about VREF+10 to keep nose gear margin; flaps 15–30 near idle: extra drag","r":"FCOM 8200 Flight Controls"},
+{"t":"Emergency Descent Speedbrakes (EDS)","ng":"–","max":"Armed above 30,000 ft with cabin altitude warning; raises speedbrakes higher than normal","r":"FCOM 8200 Flight Controls"},
+{"t":"Flight deck displays","ng":"Six common display units","max":"Large Format Display System","r":"FCOM 8200 Flight Instruments"},
+{"t":"Overrun Warning (ORW)","ng":"–","max":"In-air 'OVERRUN, GO-AROUND': immediate go-around. Does not replace the en-route landing distance assessment","r":"FCOM 8200 L.10"},
+{"t":"Short Field Performance","ng":"Only on 737-800W SFP","max":"Standard: idle thrust delay 2 s (vs 5 s), spoilers 60°, sealed slats for takeoff","r":"OM-B B.2.17"},
+{"t":"Autoland increment if AUTOLAND not selected in OPT","ng":"Flaps 40: 140 m · Flaps 30: 185 m","max":"Same: 140 m / 185 m","r":"OM-B B.8.8"}
+]

@@ -38,6 +38,7 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .top img{width:32px;height:32px;border-radius:8px}
 .top h1{font-size:19px;font-weight:700;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .top .sub{font-size:12px;color:#aab6cc;font-weight:500;display:block}
+[hidden]{display:none!important}
 .iconbtn{background:rgb(255 255 255/.1);border:0;border-radius:10px;min-width:44px;height:40px;padding:0 12px;color:#fff;font-size:14px;font-weight:600;display:grid;place-items:center}
 
 /* layout */
@@ -73,6 +74,14 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .seg{display:flex;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px;overflow-x:auto}
 .seg button{flex:1;border:0;background:none;border-radius:9px;padding:9px 10px;min-height:40px;font-size:14px;font-weight:600;color:var(--mut);white-space:nowrap}
 .seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:var(--sh)}
+.tg{margin-top:14px}.tg:first-child{margin-top:4px}
+.tgh{display:flex;align-items:baseline;gap:8px;margin:0 2px 8px}.tgh b{font-size:14px}.tgh .note{flex:1}
+.lnk{background:none;border:0;color:var(--navy);font-weight:600;font-size:13px;padding:4px 2px}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+.tp{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;border:1px solid var(--line);background:var(--soft);border-radius:10px;padding:9px 11px;min-height:44px;font-size:13.5px;line-height:1.25}
+.tp small{color:var(--mut);font-size:12px;font-variant-numeric:tabular-nums}
+.tp[aria-pressed=true]{background:light-dark(var(--navy),var(--amber));border-color:light-dark(var(--navy),var(--amber));color:light-dark(#fff,#1b1300)}.tp[aria-pressed=true] small{color:inherit;opacity:.75}
+.lnk{color:light-dark(var(--navy),var(--amber))}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{border:1px solid var(--line);background:var(--soft);border-radius:999px;padding:7px 12px;min-height:36px;font-size:13px;font-weight:500}
 .chip[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
@@ -114,6 +123,9 @@ body.inquiz .nav{display:none}
 .tag{font-size:12px;font-weight:600;border-radius:7px;padding:3px 8px;background:var(--soft);border:1px solid var(--line);color:var(--mut)}
 .tag.ok{color:var(--ok)}.tag.fix,.tag.upd{color:var(--blue)}.tag.flag{color:var(--warn)}.tag.rtc{color:var(--amber-ink);border-color:color-mix(in srgb,var(--amber) 50%,var(--line))}
 @media (prefers-color-scheme:dark){.tag.rtc{color:var(--amber)}}
+.qimg{display:block;max-width:100%;max-height:42vh;margin:0 auto 16px;border-radius:10px;cursor:zoom-in;background:#fff}
+#zoom{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;z-index:99;overflow:auto;padding:12px}
+#zoom img{max-width:none;width:min(1000px,200vw);height:auto;border-radius:8px;background:#fff}
 .qtext{font-size:18px;font-weight:600;line-height:1.45;margin:2px 0 16px}
 .opt{display:flex;gap:12px;width:100%;text-align:left;background:var(--soft);border:2px solid var(--line);border-radius:14px;padding:12px 14px;margin:8px 0;min-height:54px;align-items:flex-start;font-size:15.5px;line-height:1.4}
 .opt .l{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:13px;font-weight:800;background:var(--card);border:1px solid var(--line);color:var(--mut)}
@@ -136,6 +148,7 @@ details{margin-top:10px}summary{cursor:pointer;color:var(--blue);min-height:32px
 .ostep{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;background:var(--soft);border:2px solid var(--line);border-radius:12px;padding:10px 12px;min-height:48px;font-size:15px;line-height:1.35}
 .ostep .n{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:13px;font-weight:800;background:var(--card);border:1px solid var(--line);color:var(--mut)}
 .ostep.used{opacity:.35}
+.btn:disabled{opacity:.4;pointer-events:none}
 .ostep.placed .n{background:var(--navy);border-color:var(--navy);color:#fff}
 .ostep.good{border-color:var(--ok)}.ostep.good .n{background:var(--ok);border-color:var(--ok);color:#fff}
 .ostep.wrong{border-color:var(--bad)}.ostep.wrong .n{background:var(--bad);border-color:var(--bad);color:#fff}
@@ -143,6 +156,13 @@ details{margin-top:10px}summary{cursor:pointer;color:var(--blue);min-height:32px
 .qref{font-size:13px;color:var(--mut);margin:-8px 0 12px}
 .cl{border-top:1px solid var(--line);padding:10px 0}.cl:first-of-type{border-top:0}
 .cl b{display:block}.cl ol{margin:6px 0 0;padding-left:22px;font-size:14px}.cl li{margin:3px 0}.cl li span{color:var(--mut)}
+.fc{min-height:200px;display:flex;flex-direction:column;justify-content:center;text-align:center;cursor:pointer;gap:10px}
+.fc .fq{font-size:18px;font-weight:600}.fc .fa{font-size:17px;color:var(--blue);font-weight:600}
+.dtab{width:100%;border-collapse:collapse;font-size:14px}.dtab th,.dtab td{border-top:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}.dtab th{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+.dtab td:first-child{font-weight:600}.dtab small{color:var(--mut)}
+.timer{font-variant-numeric:tabular-nums;font-weight:700}.timer.low{color:var(--bad)}
+.exr{border-top:1px solid var(--line);padding:12px 0}.exr .yo{color:var(--bad)}.exr .ok{color:var(--ok)}
+textarea{width:100%;min-height:80px;border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit;background:var(--soft);color:var(--ink)}
 </style>
 </head>
 <body>
@@ -169,6 +189,10 @@ details{margin-top:10px}summary{cursor:pointer;color:var(--blue);min-height:32px
     <button class="tile" data-go="rtc"><span class="ic">★</span><b>Route to Command</b><span id="tRtc">RTC1, RTC2, RTC3 only</span></button>
     <button class="tile" data-go="topics"><span class="ic">≡</span><b>Study by topic</b><span>All questions of one topic</span></button>
     <button class="tile" id="tWrong"><span class="ic">↻</span><b>My mistakes</b><span id="tWrongN">Questions I got wrong</span></button>
+    <button class="tile" id="tDue"><span class="ic">◷</span><b>Due today</b><span id="tDueN">Spaced repetition: 1, 3, 7 days</span></button>
+    <button class="tile" data-go="exam"><span class="ic">⏱</span><b>Exam simulation</b><span>Timed, corrected at the end</span></button>
+    <button class="tile" data-go="flash"><span class="ic">▤</span><b>Limitations</b><span>Flashcards from FCOM L and OM-B</span></button>
+    <button class="tile" data-go="diff"><span class="ic">⇄</span><b>NG vs 8200</b><span>Main differences</span></button>
   </div>
   <p class="sec">Continue</p>
   <div class="list" id="recent"></div>
@@ -187,7 +211,7 @@ details{margin-top:10px}summary{cursor:pointer;color:var(--blue);min-height:32px
     </div><input type="number" id="nCustom" min="1" max="999" placeholder="Number of questions" hidden style="margin-top:8px"></div>
     <div class="field"><label>Topics <span class="note" id="selInfo"></span></label>
       <div class="row" style="margin-bottom:8px"><button class="btn alt sm" id="allCats">Select all</button><button class="btn alt sm" id="noCats">Clear</button></div>
-      <div class="chips" id="pick"></div></div>
+      <div id="pick"></div></div>
   </div>
   <div class="card">
     <label class="sw"><span>Favour questions I got wrong or haven't seen</span><input type="checkbox" id="prefWeak" checked></label>
@@ -241,6 +265,8 @@ details{margin-top:10px}summary{cursor:pointer;color:var(--blue);min-height:32px
       <button class="item" id="rStar"><b>Starred</b><small id="rStarN"></small></button>
       <button class="item" id="rCalc"><b>Calculations</b><small id="rCalcN"></small></button>
       <button class="item" id="rFlag"><b>Questions with doubts</b><small id="rFlagN"></small></button>
+      <button class="item" id="rDue"><b>Due today (spaced repetition)</b><small id="rDueN"></small></button>
+      <button class="item" data-go="reports"><b>My reports</b><small id="rRepN"></small></button>
     </div>
   </div>
   <div class="card">
@@ -258,6 +284,50 @@ details{margin-top:10px}summary{cursor:pointer;color:var(--blue);min-height:32px
     <p class="lead" id="aboutV"></p>
     <p class="note"><b>Badges.</b> <i>Verified</i>: checked against the current manuals. <i>Corrected</i>: the original answer was wrong. <i>Updated</i>: answer changed to match current manuals. <i>Doubt</i>: conflicts with the manuals or the topic has changed. <i>Not verified</i>: not found in the manuals, original answer kept.</p>
     <details><summary>Changelog</summary><div id="clog"></div></details>
+  </div>
+</section>
+
+<!-- EXAM -->
+<section class="screen" id="s-exam">
+  <div class="card">
+    <h2>Exam simulation</h2>
+    <p class="lead">One version of each question, no feedback until the end. Pass mark 75%. Time: 1 minute per question.</p>
+    <div class="field"><label>Source</label><div class="seg" id="exSrc"><button data-src="all" aria-pressed="true">All</button><button data-src="rtc" aria-pressed="false">RTC</button><button data-src="RTC1" aria-pressed="false">RTC1</button><button data-src="RTC2" aria-pressed="false">RTC2</button><button data-src="RTC3" aria-pressed="false">RTC3</button></div></div>
+    <div class="field"><label>Number of questions</label><div class="seg" id="exN"><button data-n="20" aria-pressed="false">20</button><button data-n="40" aria-pressed="true">40</button><button data-n="60" aria-pressed="false">60</button><button data-n="100" aria-pressed="false">100</button></div></div>
+    <label class="sw"><span>Include calculation questions</span><input type="checkbox" id="exCalc"></label>
+    <label class="sw"><span>Only questions verified against the manuals</span><input type="checkbox" id="exVer"></label>
+  </div>
+  <button class="btn" id="exGo">Start exam</button>
+</section>
+
+<!-- FLASHCARDS -->
+<section class="screen" id="s-flash">
+  <div class="card">
+    <h2>Limitations flashcards</h2>
+    <p class="lead">From FCOM chapter L (737-800 and 737-8200) and the OM-B runway and crosswind limits. Tap the card to see the answer. # = FCOM memory item.</p>
+    <div class="chips" id="fcPick"></div>
+    <label class="sw"><span>Only memory items (#)</span><input type="checkbox" id="fcMem"></label>
+  </div>
+  <div class="qtop"><span id="fcTxt"></span><span id="fcScore"></span></div>
+  <div id="fcCard"></div>
+</section>
+
+<!-- DIFFERENCES -->
+<section class="screen" id="s-diff">
+  <div class="card">
+    <h2>737-800 vs 737-8200</h2>
+    <p class="lead">Main differences for the line pilot, from the two FCOMs and the OM-B. Questions refer to the 737-800 unless they say otherwise.</p>
+    <div id="diffT"></div>
+  </div>
+</section>
+
+<!-- REPORTS -->
+<section class="screen" id="s-reports">
+  <div class="card">
+    <h2>My reports</h2>
+    <p class="lead">Questions you flagged with ⚑ during a quiz. Export the list and send it to whoever maintains the question bank.</p>
+    <div class="row"><button class="btn alt sm" id="repExp">Export file</button><button class="btn alt sm" id="repShare">Share</button><button class="btn alt sm" id="repClr">Clear all</button></div>
+    <div id="repList" style="margin-top:12px"></div>
   </div>
 </section>
 
@@ -279,9 +349,39 @@ details{margin-top:10px}summary{cursor:pointer;color:var(--blue);min-height:32px
 </div></nav>
 
 <script>
-const APP_VERSION='1.0.2';
-const APP_DATE='4 Dec 2026';
+const APP_VERSION='1.1.1';
+const APP_DATE='5 Dec 2026';
 const CHANGELOG=[
+  {v:'1.1.1',d:'5 Dec 2026',items:[
+    'New app icon: tilted aircraft on a question mark, inside the amber dial.'
+  ]},
+  {v:'1.1.0',d:'5 Dec 2026',items:[
+    'Every question now has an explanation: why the answer is right, the manual reference and, where useful, NG / 8200 differences. Converted questions have realistic wrong options.',
+    'New: Exam simulation – timed (1 minute per question), no feedback until the end, 75% pass mark, full correction with explanations.',
+    'New: Due today – spaced repetition. A wrong answer comes back after 1 day, then 3 and 7 days after correct answers.',
+    'New: Limitations flashcards from FCOM chapter L (737-800 and 737-8200) and the OM-B crosswind and runway limits.',
+    'New: NG vs 8200 page with the main differences (weights, MUH, MCAS, LAM, EDS, spoilers, ORW, SFP).',
+    'New: report button (⚐) under each question; export or share your reports from Review → My reports.',
+    'Memory items: Upset Recovery – Nose High and Nose Low (PF) added.',
+    'Corrections against the manuals: OM-B crosswind table by RWYCC, APU 2 minutes before bleed use, MEL wording, distances and quantities; F/O is PM for takeoff below 550 m RVR (OM-A 5.1.3.2); crew review verdicts applied; duplicate options removed.',
+    'Pictures: NOTOC form in the explanation, more IATA DG table extracts.'
+  ]},
+  {v:'1.0.6',d:'4 Dec 2026',items:[
+    'New topic picker in Random test: topics grouped by area, with question counts and an All/None switch for each group.',
+    'Small topics merged (MTOW certification into MEL / Tech Log, OM-C into Ops Manuals, GLS into All Weather Ops, First Aid into SEP, Non-Normal into SOP).',
+    'Verified: 737-700 (YA573) and 737-8200 questions against the FCOM effectivities, DG questions against the attached IATA tables.'
+  ]},
+  {v:'1.0.5',d:'4 Dec 2026',items:[
+    'Memory items, order drill: tap a numbered step again to remove it (the others renumber), Clear to start again, and Check when all steps are placed.'
+  ]},
+  {v:'1.0.4',d:'4 Dec 2026',items:[
+    'Removed the questions about Navtech charts and the Navtech app (charts are now Jeppesen). Options naming Navtech now say Jeppesen.'
+  ]},
+  {v:'1.0.3',d:'4 Dec 2026',items:[
+    'Pictures added to the questions that refer to one (overhead panels, fire panel, DG regulation tables). Tap a picture to enlarge it.',
+    'SOP review: 47 more SOP question groups checked against the FCOM NP, OM-A, OM-B and WOG. Updated: NPA with final approach track offset > 5° (lowest RVR 1200 m).',
+    'Fixed the offline service worker (missing in 1.0.2).'
+  ]},
   {v:'1.0.2',d:'4 Dec 2026',items:[
     'Second check: compared each explanation with its keyed answer.',
     'Corrected: EEC approach idle schedule below 19,000 ft MSL (current FCOM), brake accumulator pressurised by system B, TCAS TRAFFIC message with TFC off (MAP, MAP CTR, VOR, APP).',
@@ -311,7 +411,10 @@ let D=null,P={},star={},recent=[],pref={};
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 {const s=store.get(KEY,{});P=s.p||{};star=s.s||{};recent=s.r||[];pref=store.get(PREF,{})}
 const save=()=>store.set(KEY,{p:P,s:star,r:recent});
-const rec=(id,ok)=>{const r=P[id]||[0,0,0,0];r[0]++;if(ok)r[1]++;r[2]=ok?1:0;r[3]=Date.now();P[id]=r;save()};
+const rec=(id,ok)=>{const r=P[id]||[0,0,0,0];const b=r[4]??(r[0]?(r[2]?1:0):0);r[0]++;if(ok)r[1]++;r[2]=ok?1:0;r[3]=Date.now();r[4]=ok?b+1:0;P[id]=r;save()};
+const DAY=864e5,IV=[1,3,7];
+const isDue=(r,now=Date.now())=>{if(!r)return false;const b=r[4]??(r[2]?1:0);if(b>=3)return false;return r[3]+IV[b]*DAY<=now};
+const REPK='q737-reports-v1';let REP=store.get(REPK,{});const saveRep=()=>store.set(REPK,REP);
 
 /* theme */
 const applyTheme=()=>{if(pref.theme)document.documentElement.dataset.theme=pref.theme;else delete document.documentElement.dataset.theme};
@@ -330,7 +433,7 @@ fetch('quiz_data.json').then(r=>r.json()).then(d=>{
 }).catch(()=>{$('#hInfo').textContent='Could not load the questions. Open the app once with internet.'});
 
 /* routing */
-const TITLES={home:['737 Quiz',''],test:['Random test',''],rtc:['Route to Command',''],topics:['Study by topic',''],review:['Review','']};
+const TITLES={exam:['Exam simulation',''],flash:['Limitations',''],diff:['NG vs 8200',''],reports:['My reports',''],home:['737 Quiz',''],test:['Random test',''],rtc:['Route to Command',''],topics:['Study by topic',''],review:['Review','']};
 let S=null;
 function go(name){location.hash=name}
 window.addEventListener('hashchange',route);
@@ -345,7 +448,7 @@ function route(){
   document.body.classList.toggle('inquiz',h==='quiz');
   $('#back').hidden=h!=='quiz';$('#logo').hidden=h==='quiz';
   if(h!=='quiz'){const t=TITLES[h]||TITLES.home;$('#ttl').firstChild.textContent=t[0];$('#subttl').textContent=t[1]}
-  ({home:renderHome,rtc:renderRtc,topics:renderTopics,review:renderReview,test:poolInfo,memory:()=>renderMem()})[h]?.();
+  ({home:renderHome,rtc:renderRtc,topics:renderTopics,review:renderReview,test:poolInfo,memory:()=>renderMem(),flash:renderFlash,diff:renderDiff,reports:renderReports})[h]?.();
   scrollTo(0,0);
 }
 $$('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
@@ -364,6 +467,7 @@ function renderHome(){
   $('#hInfo').textContent=`${tot.toLocaleString('en')} questions · ${Math.round(ver/tot*100)}% verified against the manuals`;
   $('#kSeen').textContent=(s.ok+s.bad).toLocaleString('en');$('#kAcc').textContent=a?Math.round(c/a*100)+'%':'–';$('#kWrong').textContent=s.bad;
   $('#tWrongN').textContent=s.bad?`${s.bad} to review`:'Nothing to review yet';
+  {const n=dueList().length;$('#tDueN').textContent=n?`${n} questions due`:'Nothing due today'}
   $('#tRtc').textContent=`${D.q.filter(q=>q.rtc).length} questions from RTC1–3`;
   const rl=recent.filter(r=>r.k).slice(0,3);
   $('#recent').innerHTML=rl.length?rl.map((r,i)=>{const qs=listFor(r.k);const st=stat(qs);return `<button class="item" data-rec="${i}"><b>${esc(r.t)}</b><small>${st.ok+st.bad}/${st.n}</small>${bar(st)}</button>`}).join(''):'<p class="note" style="margin:0 4px">Start a test or a topic: it will appear here.</p>';
@@ -426,16 +530,22 @@ function buildTest(){
   renderPick();
 }
 function renderPick(){
-  let h='';for(const g in D.groups)h+=D.groups[g].filter(c=>D.q.some(q=>q.c===c&&srcOk(q))).map(c=>`<button class="chip" data-c="${c}" aria-pressed="${sel.has(c)}">${esc(D.cats[c])}</button>`).join('');
+  let h='';
+  for(const g in D.groups){
+    const cs=D.groups[g].map(c=>[c,D.q.filter(q=>q.c===c&&srcOk(q)).length]).filter(x=>x[1]);
+    if(!cs.length)continue;
+    const on=cs.filter(([c])=>sel.has(c)).length;
+    h+=`<div class="tg"><div class="tgh"><b>${esc(g)}</b><span class="note">${on?on+' of '+cs.length:''}</span><button class="lnk" data-g="${esc(g)}">${on===cs.length?'None':'All'}</button></div><div class="tgrid">${cs.map(([c,n])=>`<button class="tp" data-c="${c}" aria-pressed="${sel.has(c)}"><span>${esc(D.cats[c])}</span><small>${n}</small></button>`).join('')}</div></div>`;
+  }
   $('#pick').innerHTML=h;for(const c of [...sel])if(!$(`#pick [data-c="${c}"]`))sel.delete(c);selInfo();poolInfo();
 }
 const srcOk=q=>src==='all'||isRtc(q,src);
 $('#srcSeg').onclick=e=>{const b=e.target.closest('[data-src]');if(!b)return;src=b.dataset.src;pref.src=src;store.set(PREF,pref);$$('#srcSeg button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderPick()};
 $('#nSeg').onclick=e=>{const b=e.target.closest('[data-n]');if(!b)return;$$('#nSeg button').forEach(x=>x.setAttribute('aria-pressed',x===b));const n=+b.dataset.n;$('#nCustom').hidden=n!==0;if(n){N=n;pref.n=N;store.set(PREF,pref)}else $('#nCustom').focus();poolInfo()};
 $('#nCustom').oninput=e=>{const v=parseInt(e.target.value);if(v>0){N=v;pref.n=N;store.set(PREF,pref)}poolInfo()};
-$('#pick').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;const c=b.dataset.c;sel.has(c)?sel.delete(c):sel.add(c);b.setAttribute('aria-pressed',sel.has(c));selInfo();poolInfo()};
-$('#allCats').onclick=()=>{$$('#pick .chip').forEach(b=>{sel.add(b.dataset.c);b.setAttribute('aria-pressed','true')});selInfo();poolInfo()};
-$('#noCats').onclick=()=>{sel.clear();$$('#pick .chip').forEach(b=>b.setAttribute('aria-pressed','false'));selInfo();poolInfo()};
+$('#pick').onclick=e=>{const g=e.target.closest('[data-g]');if(g){const cs=[...g.closest('.tg').querySelectorAll('[data-c]')].map(b=>b.dataset.c);const all=cs.every(c=>sel.has(c));cs.forEach(c=>all?sel.delete(c):sel.add(c));renderPick();return}const b=e.target.closest('[data-c]');if(!b)return;const c=b.dataset.c;sel.has(c)?sel.delete(c):sel.add(c);renderPick()};
+$('#allCats').onclick=()=>{$$('#pick [data-c]').forEach(b=>sel.add(b.dataset.c));renderPick()};
+$('#noCats').onclick=()=>{sel.clear();renderPick()};
 for(const id of ['prefWeak','incCalc','incConv','onlyVer'])$('#'+id).onchange=e=>{pref[id]=e.target.checked;store.set(PREF,pref);poolInfo()};
 function selInfo(){$('#selInfo').textContent=sel.size?`· ${sel.size} selected`:'· none selected = all'}
 const pool=()=>D.q.filter(q=>srcOk(q)&&(!sel.size||sel.has(q.c))&&($('#incCalc').checked||!q.calc)&&($('#incConv').checked||!q.conv)&&(!$('#onlyVer').checked||['ok','fix','upd'].includes(q.s)));
@@ -455,6 +565,7 @@ function renderReview(){
   $('#rStarN').textContent=Object.keys(star).length;
   $('#rCalcN').textContent=D.q.filter(q=>q.calc).length;
   $('#rFlagN').textContent=D.q.filter(q=>q.s==='flag').length;
+  $('#rDueN').textContent=dueList().length;$('#rRepN').textContent=Object.keys(REP).length;
   const n=Object.keys(P).length;$('#progNote').textContent=n?`${n.toLocaleString('en')} questions answered on this device.`:'No progress yet.';
   $('#aboutV').textContent=`Version ${APP_VERSION} · ${APP_DATE} · data checked ${D.built||''}`;
   $('#clog').innerHTML=CHANGELOG.map(c=>`<h3>${c.v} · ${c.d}</h3><ul>${c.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>`).join('');
@@ -487,15 +598,16 @@ var show=function(){
   const order=shuffle(q.o.map((o,i)=>i)),multi=q.k.length>1;
   S.cur={q,order,picked:new Set(),answered:false};
   $('#card').innerHTML=`<div class="card"><div class="meta"><span class="tag">${esc(D.cats[q.c])}</span>${q.rtc?`<span class="tag rtc">${esc([...new Set(q.rtc.map(r=>r.slice(0,4)))].join(' '))}</span>`:''}${q.calc?'<span class="tag">Calculation</span>':''}${multi?'<span class="tag">Select all that apply</span>':''}</div>
-   <div class="qtext">${esc(q.q)}</div>
+   <div class="qtext">${esc(q.q)}</div>${q.img?`<img class="qimg" src="${q.img}" alt="Question image" onclick="zoomImg(this.src)">`:''}
    <div id="opts">${order.map((oi,n)=>`<button class="opt" data-i="${oi}"><span class="l">${'ABCDEF'[n]}</span><span>${esc(q.o[oi])}</span></button>`).join('')}</div>
    <div id="fbx"></div></div>
-   <div class="qctl">${multi?'<button class="btn" id="chk">Check</button>':''}<button class="btn alt" id="starB" aria-label="Star">${star[q.id]?'★':'☆'}</button><button class="btn alt" id="nxt">Skip</button></div>`;
+   <div class="qctl">${multi?'<button class="btn" id="chk">Check</button>':''}<button class="btn alt" id="starB" aria-label="Star">${star[q.id]?'★':'☆'}</button><button class="btn alt" id="repB" aria-label="Report a problem" title="Report a problem">${REP[q.id]?'⚑':'⚐'}</button><button class="btn alt" id="nxt">Skip</button></div>`;
   $('#opts').onclick=e=>{const b=e.target.closest('.opt');if(!b||S.cur.answered)return;const i=+b.dataset.i;
     if(multi){S.cur.picked.has(i)?S.cur.picked.delete(i):S.cur.picked.add(i);b.classList.toggle('sel')}else{S.cur.picked=new Set([i]);answer()}};
   if(multi)$('#chk').onclick=()=>{if(S.cur.picked.size)answer()};
   $('#starB').onclick=()=>{star[q.id]?delete star[q.id]:star[q.id]=1;save();$('#starB').textContent=star[q.id]?'★':'☆'};
   $('#nxt').onclick=next;
+  $('#repB').onclick=()=>repBox(q);
 }
 function answer(){
   const c=S.cur,q=c.q;c.answered=true;
@@ -505,7 +617,7 @@ function answer(){
   const vers=(D.byCl[q.cl]||[]).filter(x=>x.id!==q.id);
   $('#fbx').innerHTML=`<div class="fb ${ok?'y':'n'}"><h3>${ok?'Correct':'Not quite'}</h3>
    ${ok?'':`<p><b>Answer:</b> ${q.k.map(k=>esc(q.o[k])).join(' + ')}</p>`}
-   ${q.e?`<p>${esc(q.e)}</p>`:''}
+   ${q.e?`<p>${esc(q.e)}</p>`:''}${q.eimg?`<img class="qimg" src="${q.eimg}" alt="Explanation image" onclick="zoomImg(this.src)">`:''}
    <div class="meta" style="margin-top:8px"><span class="tag ${q.s}">${ST[q.s]||q.s}</span>${q.r?`<span class="tag">${esc(q.r)}</span>`:''}${q.conv?'<span class="tag">Converted to multiple choice</span>':''}</div>
    <p class="note">Source: ${q.src.map(esc).join('; ')}</p>
    ${vers.length?`<details><summary>Other versions (${vers.length})</summary>${vers.map(v=>`<div class="ver">${esc(v.q)}<br><b>→ ${v.k.map(k=>esc(v.o[k])).join(' + ')}</b></div>`).join('')}</details>`:''}</div>`;
@@ -523,9 +635,108 @@ function summary(){
   $('#again')?.addEventListener('click',()=>start(wrong,'Review',true));
   $('#home2').onclick=()=>{S=null;go('home')};
 }
-document.addEventListener('keydown',e=>{if(!S||!S.cur||location.hash!=='#quiz'||e.target.tagName==='INPUT')return;const n='abcdef'.indexOf(e.key.toLowerCase());
+document.addEventListener('keydown',e=>{if(!S||!S.cur||S.exam||location.hash!=='#quiz'||e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA')return;const n='abcdef'.indexOf(e.key.toLowerCase());
   if(n>=0&&!S.cur.answered){$('#opts')?.children[n]?.click()}else if(e.key==='Enter'&&S.cur.answered)$('#nxt').click()});
 
+
+/* spaced repetition */
+function dueList(){if(!D)return[];const now=Date.now(),seen=new Set(),out=[];for(const q of D.q){if(seen.has(q.cl))continue;if(isDue(P[q.id],now)){seen.add(q.cl);out.push(q)}}return out}
+$('#tDue').onclick=()=>{const l=dueList();l.length?start(shuffle(l),'Due today',true):flash($('#tDue'),'Nothing due')};
+$('#rDue').onclick=()=>{const l=dueList();l.length?start(shuffle(l),'Due today',true):flash($('#rDue'),'Nothing due')};
+
+/* reports */
+function repBox(q){
+  if($('#repForm')){$('#repForm').remove();return}
+  const d=document.createElement('div');d.id='repForm';d.className='card';
+  d.innerHTML=`<h2>Report this question</h2><p class="lead">What is wrong? (answer, options, explanation, picture…)</p><textarea id="repTxt" placeholder="e.g. FCOM now says…">${esc(REP[q.id]?.n||'')}</textarea><div class="row" style="margin-top:8px"><button class="btn sm" id="repSave">Save report</button>${REP[q.id]?'<button class="btn alt sm" id="repDel">Remove</button>':''}</div>`;
+  $('#card').append(d);d.scrollIntoView({behavior:'smooth',block:'center'});
+  $('#repSave').onclick=()=>{const n=$('#repTxt').value.trim();REP[q.id]={n,q:q.q,a:q.k.map(k=>q.o[k]).join(' + '),c:q.c,cl:q.cl,t:Date.now()};saveRep();$('#repB').textContent='⚑';d.innerHTML='<p class="note" style="margin:0">Report saved. Export it from Review → My reports.</p>'};
+  $('#repDel')&&($('#repDel').onclick=()=>{delete REP[q.id];saveRep();$('#repB').textContent='⚐';d.remove()});
+}
+const repText=()=>Object.entries(REP).sort((a,b)=>a[1].t-b[1].t).map(([id,r])=>`#${id} (group ${r.cl}, ${D?.cats[r.c]||r.c})\nQ: ${r.q}\nKeyed: ${r.a}\nReport: ${r.n||'(no note)'}\n`).join('\n');
+function renderReports(){
+  const e=Object.entries(REP).sort((a,b)=>b[1].t-a[1].t);
+  $('#repList').innerHTML=e.length?e.map(([id,r])=>`<div class="exr"><b>${esc(r.q)}</b><br><small class="note">Keyed: ${esc(r.a)}</small><p style="margin:6px 0">${esc(r.n||'(no note)')}</p><button class="lnk" data-rd="${id}">Remove</button></div>`).join(''):'<p class="note">No reports yet. Use ⚐ under a question.</p>';
+}
+$('#repList').onclick=e=>{const b=e.target.closest('[data-rd]');if(!b)return;delete REP[b.dataset.rd];saveRep();renderReports()};
+$('#repExp').onclick=()=>{if(!Object.keys(REP).length)return;const b=new Blob([`737 Quiz ${APP_VERSION} – question reports\n\n`+repText()],{type:'text/plain'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='737-quiz-reports-'+new Date().toISOString().slice(0,10)+'.txt';document.body.append(a);a.click();a.remove()};
+$('#repShare').onclick=async()=>{if(!Object.keys(REP).length)return;const t=`737 Quiz – question reports\n\n`+repText();try{if(navigator.share)await navigator.share({title:'737 Quiz reports',text:t});else{await navigator.clipboard.writeText(t);flash($('#repShare'),'Copied')}}catch(_){}};
+let repArm=0;$('#repClr').onclick=()=>{if(!repArm){repArm=1;$('#repClr').textContent='Tap again';setTimeout(()=>{repArm=0;$('#repClr').textContent='Clear all'},3000);return}REP={};saveRep();repArm=0;$('#repClr').textContent='Clear all';renderReports()};
+
+/* exam simulation */
+let exSrc='all',exN=40;
+$('#exSrc').onclick=e=>{const b=e.target.closest('[data-src]');if(!b)return;exSrc=b.dataset.src;$$('#exSrc button').forEach(x=>x.setAttribute('aria-pressed',x===b))};
+$('#exN').onclick=e=>{const b=e.target.closest('[data-n]');if(!b)return;exN=+b.dataset.n;$$('#exN button').forEach(x=>x.setAttribute('aria-pressed',x===b))};
+$('#exGo').onclick=()=>{
+  const p=D.q.filter(q=>(exSrc==='all'||isRtc(q,exSrc))&&($('#exCalc').checked||!q.calc)&&(!$('#exVer').checked||['ok','fix','upd'].includes(q.s)));
+  const list=pickRandom(p,exN,false);if(!list.length)return;
+  S={list,i:0,score:0,done:0,test:true,title:'Exam',active:true,exam:true,ans:list.map(()=>new Set()),end:Date.now()+list.length*60e3};
+  $('#ttl').firstChild.textContent='Exam simulation';$('#subttl').textContent='';
+  if(location.hash!=='#quiz')location.hash='quiz';else route();
+  exShow();exTick();
+};
+let exT=null;
+function exTick(){clearInterval(exT);exT=setInterval(()=>{if(!S||!S.exam||S.fin||location.hash!=='#quiz'){clearInterval(exT);return}const left=Math.max(0,S.end-Date.now()),m=left/6e4|0,sec=(left/1e3|0)%60;const el=$('#exClock');if(el){el.textContent=`${m}:${String(sec).padStart(2,'0')}`;el.classList.toggle('low',left<12e4)}if(!left)exFinish()},500)}
+function exShow(){
+  const q=S.list[S.i],a=S.ans[S.i],multi=q.k.length>1;
+  if(!S.ord)S.ord=S.list.map(x=>shuffle(x.o.map((o,i)=>i)));
+  const answered=S.ans.filter(x=>x.size).length;
+  $('#pTxt').innerHTML=`Question ${S.i+1} of ${S.list.length} · <span class="timer" id="exClock"></span>`;
+  $('#pScore').textContent=`${answered} answered`;
+  $('#pBar').style.width=(answered/S.list.length*100)+'%';
+  $('#card').innerHTML=`<div class="card"><div class="meta"><span class="tag">${esc(D.cats[q.c])}</span>${multi?'<span class="tag">Select all that apply</span>':''}</div>
+   <div class="qtext">${esc(q.q)}</div>${q.img?`<img class="qimg" src="${q.img}" alt="Question image" onclick="zoomImg(this.src)">`:''}
+   <div id="opts">${S.ord[S.i].map((oi,n)=>`<button class="opt${a.has(oi)?' sel':''}" data-i="${oi}"><span class="l">${'ABCDEF'[n]}</span><span>${esc(q.o[oi])}</span></button>`).join('')}</div></div>
+   <div class="qctl"><button class="btn alt" id="exPrev" ${S.i?'':'disabled'}>Previous</button><button class="btn ${S.i+1<S.list.length?'':'alt'}" id="exNext">${S.i+1<S.list.length?'Next':'Finish exam'}</button></div>
+   ${S.i+1<S.list.length?'<div class="qctl"><button class="btn alt sm" id="exEnd">Finish now</button></div>':''}`;
+  $('#opts').onclick=e=>{const b=e.target.closest('.opt');if(!b)return;const i=+b.dataset.i;if(multi){a.has(i)?a.delete(i):a.add(i)}else{a.clear();a.add(i)}exShow()};
+  $('#exPrev').onclick=()=>{S.i--;exShow();scrollTo({top:0})};
+  $('#exNext').onclick=()=>{if(S.i+1<S.list.length){S.i++;exShow();scrollTo({top:0})}else exConfirm()};
+  $('#exEnd')&&($('#exEnd').onclick=exConfirm);
+}
+function exConfirm(){const un=S.ans.filter(x=>!x.size).length;if(un&&!S.arm){S.arm=1;const b=$('#exEnd')||$('#exNext');b.textContent=`${un} unanswered – tap again to finish`;setTimeout(()=>{if(S)S.arm=0},4000);return}exFinish()}
+function exFinish(){
+  if(S.fin)return;S.fin=true;clearInterval(exT);
+  let ok=0;const res=S.list.map((q,i)=>{const a=S.ans[i],good=q.k.length===a.size&&q.k.every(k=>a.has(k));if(good)ok++;if(a.size)rec(q.id,good);return good});
+  const n=S.list.length,pct=Math.round(ok/n*100),pass=pct>=75,used=Math.round((Date.now()-(S.end-n*60e3))/6e4);
+  $('#pBar').style.width='100%';$('#pTxt').textContent='Exam finished';$('#pScore').textContent='';
+  $('#card').innerHTML=`<div class="card sum"><div class="ring" style="--p:${pct}"><div><span><b>${pct}%</b><small>${pass?'PASS':'FAIL'}</small></span></div></div>
+   <p>${ok} correct out of ${n} · pass mark 75% · ${Math.min(used,n)} of ${n} min used</p></div>
+   <div class="card"><h2>Correction</h2>${S.list.map((q,i)=>{const a=[...S.ans[i]];return `<div class="exr"><b>${i+1}. ${esc(q.q)}</b><br>${res[i]?`<span class="ok">✓ ${q.k.map(k=>esc(q.o[k])).join(' + ')}</span>`:`<span class="yo">✗ Your answer: ${a.length?a.map(k=>esc(q.o[k])).join(' + '):'(none)'}</span><br><span class="ok">Correct: ${q.k.map(k=>esc(q.o[k])).join(' + ')}</span>`}${q.e?`<p class="note" style="margin:6px 0 0">${esc(q.e)}${q.r?' · '+esc(q.r):''}</p>`:''}</div>`}).join('')}</div>
+   <div class="qctl">${res.some(x=>!x)?'<button class="btn" id="exWrong">Practise the wrong ones</button>':''}<button class="btn alt" id="home3">Home</button></div>`;
+  $('#exWrong')?.addEventListener('click',()=>start(S.list.filter((q,i)=>!res[i]),'Exam · wrong answers',true));
+  $('#home3').onclick=()=>{S=null;go('home')};
+}
+
+/* limitations flashcards */
+let LIM=[],DIF=[],fcSel=new Set(pref.fcSel||[]),FC=null;
+fetch('limits.json').then(r=>r.json()).then(x=>{LIM=x;if(!pref.fcSel)fcSel=new Set(x.map(l=>l.g));if((location.hash||'').slice(1)==='flash')renderFlash()}).catch(()=>{});
+fetch('diffs.json').then(r=>r.json()).then(x=>{DIF=x;if((location.hash||'').slice(1)==='diff')renderDiff()}).catch(()=>{});
+function renderFlash(){
+  if(!LIM.length)return;
+  const gs=[...new Set(LIM.map(l=>l.g))];
+  $('#fcPick').innerHTML=gs.map(g=>`<button class="chip" data-g="${esc(g)}" aria-pressed="${fcSel.has(g)}">${esc(g)} <small>${LIM.filter(l=>l.g===g).length}</small></button>`).join('');
+  fcDeal();
+}
+function fcDeal(){const d=shuffle(LIM.filter(l=>fcSel.has(l.g)&&(!$('#fcMem').checked||l.m)));FC={d,i:0,ok:0,flip:false,again:[]};fcShow()}
+function fcShow(){
+  if(!FC.d.length){$('#fcCard').innerHTML='<p class="note">Select at least one group.</p>';$('#fcTxt').textContent='';$('#fcScore').textContent='';return}
+  if(FC.i>=FC.d.length){
+    if(FC.again.length){FC.d=shuffle(FC.again);FC.again=[];FC.i=0;return fcShow()}
+    $('#fcTxt').textContent='Deck finished';$('#fcScore').textContent='';
+    $('#fcCard').innerHTML=`<div class="card sum"><p>All ${FC.ok} cards known.</p></div><div class="qctl"><button class="btn" id="fcRe">Shuffle again</button></div>`;$('#fcRe').onclick=fcDeal;return}
+  const c=FC.d[FC.i];
+  $('#fcTxt').textContent=`Card ${FC.i+1} of ${FC.d.length}`;$('#fcScore').textContent=`${FC.ok} known`;
+  $('#fcCard').innerHTML=`<div class="card fc" id="fcC"><div class="meta" style="justify-content:center"><span class="tag">${esc(c.g)}</span>${c.v?`<span class="tag rtc">${esc(c.v)}</span>`:''}${c.m?'<span class="tag">#</span>':''}</div><div class="fq">${esc(c.q)}</div>${FC.flip?`<div class="fa">${esc(c.a)}</div><small class="note">${esc(c.r)}</small>`:'<small class="note">Tap to show the answer</small>'}</div>
+  ${FC.flip?'<div class="qctl"><button class="btn alt" id="fcAg">Again</button><button class="btn" id="fcOk">Knew it</button></div>':''}`;
+  $('#fcC').onclick=()=>{FC.flip=!FC.flip;fcShow()};
+  if(FC.flip){$('#fcAg').onclick=()=>{FC.again.push(c);FC.i++;FC.flip=false;fcShow()};$('#fcOk').onclick=()=>{FC.ok++;FC.i++;FC.flip=false;fcShow()}}
+}
+$('#fcPick').onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;const g=b.dataset.g;fcSel.has(g)?fcSel.delete(g):fcSel.add(g);pref.fcSel=[...fcSel];store.set(PREF,pref);renderFlash()};
+$('#fcMem').onchange=fcDeal;
+
+/* NG vs 8200 */
+function renderDiff(){if(!DIF.length)return;$('#diffT').innerHTML=`<table class="dtab"><tr><th></th><th>737-800</th><th>737-8200</th></tr>${DIF.map(d=>`<tr><td>${esc(d.t)}<br><small>${esc(d.r)}</small></td><td>${esc(d.ng)}</td><td>${esc(d.max)}</td></tr>`).join('')}</table>`}
 
 /* memory items */
 let MEM=[],msel=new Set();
@@ -570,7 +781,7 @@ function memShow(){
   let body='';
   if(t.t==='order'){
     const order=shuffle(m.steps.map((s,i)=>i));S.cur.order=order;S.cur.placed=[];
-    body=`<div class="qtext">${esc(m.t)}</div><p class="qref">${esc(m.ref)} · Tap the memory items in the correct order.</p>
+    body=`<div class="qtext">${esc(m.t)}</div><p class="qref">${esc(m.ref)} · Tap the items in order. Tap a numbered item again to remove it, then press Check.</p>
      <div class="ord" id="ordSrc">${order.map(i=>`<button class="ostep" data-s="${i}"><span class="n">·</span><span>${esc(m.steps[i][0])}<small>${esc(m.steps[i][1])}</small></span></button>`).join('')}</div>`;
   }else if(t.t==='action'){
     const st=m.steps[t.i];const right=st[1];
@@ -588,11 +799,13 @@ function memShow(){
      <div id="opts">${opts.map((o,n)=>`<button class="opt" data-o="${n}"><span class="l">${'ABCD'[n]}</span><span>${esc(o)}</span></button>`).join('')}</div>`;
   }
   $('#card').innerHTML=`<div class="card"><div class="meta"><span class="tag rtc">Memory items</span></div>${body}<div id="fbx"></div></div>
-   <div class="qctl">${t.t==='order'?'<button class="btn alt" id="undo">Undo</button>':''}<button class="btn alt" id="nxt">Skip</button></div>`;
+   <div class="qctl">${t.t==='order'?'<button class="btn alt" id="undo">Clear</button><button class="btn" id="ordChk" disabled>Check</button>':''}<button class="btn alt" id="nxt">Skip</button></div>`;
   $('#nxt').onclick=next;
   if(t.t==='order'){
-    $('#ordSrc').onclick=e=>{const b=e.target.closest('[data-s]');if(!b||S.cur.answered||b.classList.contains('placed'))return;S.cur.placed.push(+b.dataset.s);b.classList.add('placed');b.querySelector('.n').textContent=S.cur.placed.length;if(S.cur.placed.length===m.steps.length)memCheckOrder()};
-    $('#undo').onclick=()=>{if(S.cur.answered||!S.cur.placed.length)return;const i=S.cur.placed.pop();const b=$(`#ordSrc [data-s="${i}"]`);b.classList.remove('placed');b.querySelector('.n').textContent='·'};
+    const renum=()=>{for(const b of $('#ordSrc').children){const p=S.cur.placed.indexOf(+b.dataset.s);b.classList.toggle('placed',p>=0);b.querySelector('.n').textContent=p>=0?p+1:'·'}$('#ordChk').disabled=S.cur.placed.length!==m.steps.length};
+    $('#ordSrc').onclick=e=>{const b=e.target.closest('[data-s]');if(!b||S.cur.answered)return;const i=+b.dataset.s,p=S.cur.placed.indexOf(i);if(p>=0)S.cur.placed.splice(p,1);else S.cur.placed.push(i);renum()};
+    $('#undo').onclick=()=>{if(S.cur.answered)return;S.cur.placed=[];renum()};
+    $('#ordChk').onclick=()=>{if(!S.cur.answered&&S.cur.placed.length===m.steps.length)memCheckOrder()};
   }else{
     $('#opts').onclick=e=>{const b=e.target.closest('.opt');if(!b||S.cur.answered)return;S.cur.answered=true;const pick=S.cur.opts[+b.dataset.o],ok=pick===S.cur.right;
       memResult(ok);for(const x of $('#opts').children){const o=S.cur.opts[+x.dataset.o];if(o===S.cur.right)x.classList.add('good');else if(x===b)x.classList.add('wrong')}
@@ -606,7 +819,7 @@ function memCheckOrder(){
   const src=$('#ordSrc');S.cur.placed.forEach(i=>src.append($(`#ordSrc [data-s="${i}"]`)));
   memResult(ok);
   memFb(ok,ok?'':`<p><b>Correct order:</b></p><ol style="margin:4px 0;padding-left:20px">${m.steps.map(st=>`<li>${esc(st[0])} — <span class="note">${esc(st[1])}</span></li>`).join('')}</ol>`);
-  $('#undo')?.remove();
+  $('#undo')?.remove();$('#ordChk')?.remove();
 }
 function memResult(ok){S.done++;if(ok)S.score++;const t=S.cur.t;rec('m:'+t.t+':'+t.m.id+(t.i!==undefined?':'+t.i:''),ok)}
 function memFb(ok,extra){
@@ -626,5 +839,7 @@ if('serviceWorker' in navigator){
 }
 }
 </script>
+<div id="zoom" onclick="this.style.display='none'"><img alt=""></div>
+<script>function zoomImg(s){const z=document.getElementById("zoom");z.querySelector("img").src=s;z.style.display="flex"}</script>
 </body>
 </html>
