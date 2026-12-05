@@ -1,5 +1,5 @@
 // 737 Quiz service worker. Bump VERSION with every release.
-const VERSION = '1.1.3';
+const VERSION = '1.1.4';
 const CACHE = 'q737-' + VERSION;
 const FILES = ['./', './index.html', './quiz_data.json', './memory.json', './limits.json', './diffs.json', './manifest.webmanifest',
   './icon-180.png', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './favicon.png',
