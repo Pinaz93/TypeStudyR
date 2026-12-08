@@ -349,9 +349,12 @@ textarea{width:100%;min-height:80px;border:1px solid var(--line);border-radius:1
 </div></nav>
 
 <script>
-const APP_VERSION='1.1.4';
-const APP_DATE='5 Dec 2026';
+const APP_VERSION='1.1.5';
+const APP_DATE='8 Dec 2026';
 const CHANGELOG=[
+  {v:'1.1.5',d:'8 Dec 2026',items:[
+    'Offline fix: the app is stored on the phone even if one picture fails to download, and opening it without connection always loads the saved copy. Settings shows whether offline use is ready.'
+  ]},
   {v:'1.1.4',d:'5 Dec 2026',items:[
     'App icon redrawn with the same proportions as the other apps (dial ring, ticks, large centred aircraft).'
   ]},
@@ -579,6 +582,7 @@ function renderReview(){
   $('#rDueN').textContent=dueList().length;$('#rRepN').textContent=Object.keys(REP).length;
   const n=Object.keys(P).length;$('#progNote').textContent=n?`${n.toLocaleString('en')} questions answered on this device.`:'No progress yet.';
   $('#aboutV').textContent=`Version ${APP_VERSION} · ${APP_DATE} · data checked ${D.built||''}`;
+  (async()=>{try{const ok=!!(await caches.match('./quiz_data.json'))&&!!(await caches.match('./index.html'));$('#aboutV').textContent+=ok?' · offline ready ✓':' · offline not ready yet (open once with connection)'}catch(_){}})();
   $('#clog').innerHTML=CHANGELOG.map(c=>`<h3>${c.v} · ${c.d}</h3><ul>${c.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>`).join('');
 }
 const flash=(b,t)=>{const s=b.querySelector('small')||b,o=s.textContent;s.textContent=t;setTimeout(()=>s.textContent=o,1500)};
