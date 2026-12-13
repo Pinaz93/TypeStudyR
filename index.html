@@ -349,9 +349,12 @@ textarea{width:100%;min-height:80px;border:1px solid var(--line);border-radius:1
 </div></nav>
 
 <script>
-const APP_VERSION='1.1.5';
-const APP_DATE='8 Dec 2026';
+const APP_VERSION='1.1.6';
+const APP_DATE='13 Dec 2026';
 const CHANGELOG=[
+  {v:'1.1.6',d:'13 Dec 2026',items:[
+    'Offline fix (2): pictures moved next to the other files, so every file of the zip goes in the same place on GitHub; a new version now installs by itself, and opening the app without connection always loads the stored copy.'
+  ]},
   {v:'1.1.5',d:'8 Dec 2026',items:[
     'Offline fix: the app is stored on the phone even if one picture fails to download, and opening it without connection always loads the saved copy. Settings shows whether offline use is ready.'
   ]},
